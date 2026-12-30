@@ -580,42 +580,48 @@
     return Number(amount || 0).toLocaleString('vi-VN') + 'đ';
   }
 
+  function buildProductCardHtml(p) {
+    const outOfStock = p.stock <= 0;
+    return `
+      <article class="md:col-span-4 bg-surface rounded-card border border-border-subtle p-space-6 shadow-[0_4px_16px_rgba(15,61,110,0.06)] flex flex-col justify-between gap-space-4">
+        <div class="flex flex-col gap-space-3">
+          <div class="h-36 rounded-card bg-background border border-border-subtle flex flex-col items-center justify-center gap-space-2 text-primary">
+            <span class="material-symbols-outlined text-[40px]" aria-hidden="true">${p.icon || 'shopping_bag'}</span>
+            <span class="px-space-3 py-space-1 rounded-pill bg-surface-tint text-on-surface-tint font-label text-caption">${p.category}</span>
+          </div>
+          <div class="flex items-start justify-between gap-space-2">
+            <h3 class="font-headline text-headline-sm text-primary-dark">${p.name}</h3>
+            <span class="font-headline text-headline-sm text-primary tabular-nums whitespace-nowrap">${formatVnd(p.price)}</span>
+          </div>
+          <p class="text-caption text-success font-semibold">${p.material}</p>
+          <p class="text-body-md text-text-muted">${p.description}</p>
+        </div>
+        <div class="pt-space-3 border-t border-border-subtle flex items-center justify-between gap-space-3">
+          <span class="text-caption text-text-muted tabular-nums">Còn ${p.stock} sản phẩm</span>
+          <button type="button" data-buy-product="${p.id}" ${outOfStock ? 'disabled' : ''} class="buy-product-btn min-h-[44px] px-space-6 py-space-2 rounded-pill font-label text-label-md ${
+            outOfStock
+              ? 'bg-disabled-bg text-on-disabled cursor-not-allowed'
+              : 'bg-primary text-on-primary hover:bg-primary-hover cursor-pointer'
+          }">
+            ${outOfStock ? 'Hết hàng' : 'Đặt mua'}
+          </button>
+        </div>
+      </article>`;
+  }
+
   function renderShopFrame() {
+    const allProducts = GreenwearStore.state.products || [];
+    const introPreview = document.getElementById('introShopPreviewGrid');
+    if (introPreview) {
+      introPreview.innerHTML = allProducts.slice(0, 3).map(buildProductCardHtml).join('');
+    }
+
     const grid = document.getElementById('shopProductsGrid');
-    const products = (GreenwearStore.state.products || []).filter(
+    const products = allProducts.filter(
       (p) => uiState.shopCategoryFilter === 'all' || p.category === uiState.shopCategoryFilter
     );
 
-    grid.innerHTML = products
-      .map((p) => {
-        const outOfStock = p.stock <= 0;
-        return `
-          <article class="md:col-span-4 bg-surface rounded-card border border-border-subtle p-space-6 shadow-[0_4px_16px_rgba(15,61,110,0.06)] flex flex-col justify-between gap-space-4">
-            <div class="flex flex-col gap-space-3">
-              <div class="h-36 rounded-card bg-background border border-border-subtle flex flex-col items-center justify-center gap-space-2 text-primary">
-                <span class="material-symbols-outlined text-[40px]" aria-hidden="true">${p.icon || 'shopping_bag'}</span>
-                <span class="px-space-3 py-space-1 rounded-pill bg-surface-tint text-on-surface-tint font-label text-caption">${p.category}</span>
-              </div>
-              <div class="flex items-start justify-between gap-space-2">
-                <h3 class="font-headline text-headline-sm text-primary-dark">${p.name}</h3>
-                <span class="font-headline text-headline-sm text-primary tabular-nums whitespace-nowrap">${formatVnd(p.price)}</span>
-              </div>
-              <p class="text-caption text-success font-semibold">${p.material}</p>
-              <p class="text-body-md text-text-muted">${p.description}</p>
-            </div>
-            <div class="pt-space-3 border-t border-border-subtle flex items-center justify-between gap-space-3">
-              <span class="text-caption text-text-muted tabular-nums">Còn ${p.stock} sản phẩm</span>
-              <button type="button" data-buy-product="${p.id}" ${outOfStock ? 'disabled' : ''} class="buy-product-btn min-h-[44px] px-space-6 py-space-2 rounded-pill font-label text-label-md ${
-                outOfStock
-                  ? 'bg-disabled-bg text-on-disabled cursor-not-allowed'
-                  : 'bg-primary text-on-primary hover:bg-primary-hover cursor-pointer'
-              }">
-                ${outOfStock ? 'Hết hàng' : 'Đặt mua'}
-              </button>
-            </div>
-          </article>`;
-      })
-      .join('');
+    grid.innerHTML = products.map(buildProductCardHtml).join('');
 
     const ordersSec = document.getElementById('shopOrdersSection');
     const ordersList = document.getElementById('shopOrdersList');

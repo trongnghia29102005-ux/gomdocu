@@ -60,9 +60,9 @@
       },
       {
         id: 'upcycle-shop',
-        title: 'May đồ tái chế đơn giản',
+        title: 'Bán đồ tái chế tạo vốn duy trì dịch vụ',
         description:
-          'Một phần vải cotton, denim còn bền đẹp được tái chế thành túi tote, túi dây rút, lót ly, dây buộc tóc và bán với giá thân thiện tại mục Đồ tái chế để duy trì hoạt động thu gom miễn phí.'
+          'Một phần vải cotton, denim còn bền đẹp được may tái chế thành vật dụng đơn giản (túi tote, túi dây rút, lót ly, dây buộc tóc). 100% doanh thu bán hàng dùng để duy trì xe thu gom miễn phí cho cộng đồng.'
       }
     ],
     steps: [
