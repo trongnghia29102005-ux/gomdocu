@@ -324,6 +324,13 @@
       password: 'greenwear123',
       name: 'Lê Thị Mai',
       zone: 'TP. Thủ Đức, Quận 7, Gò Vấp'
+    },
+    {
+      code: '0708004',
+      email: '0708004@greenwear.vn',
+      password: 'rabbittt',
+      name: 'Nhân viên 0708004',
+      zone: 'TP.HCM'
     }
   ];
 
