@@ -6,7 +6,7 @@
 (function (global) {
   'use strict';
 
-  const STORAGE_KEY = 'greenwear_app_state_v4';
+  const STORAGE_KEY = 'greenwear_app_state_v5';
   const WEBHOOK_STORAGE_KEY = 'greenwear_gsheet_webhook_url';
 
   const FALLBACK_CONFIG = {
@@ -244,11 +244,10 @@
   const FALLBACK_PRODUCTS = [
     {
       id: 'SP-01',
-      name: 'Túi tote vải tái chế trơn',
+      name: 'Túi tote trơn',
       category: 'Túi vải',
       price: 49000,
       points: 100,
-      material: 'Vải cotton & denim tái chế',
       description: 'Túi vải đơn giản, bền nhẹ, phù hợp đi học, đi làm hoặc đi chợ hằng ngày.',
       icon: 'shopping_bag',
       image: 'assets/images/products/sp-01-tote.svg',
@@ -256,11 +255,10 @@
     },
     {
       id: 'SP-02',
-      name: 'Túi dây rút đựng đồ cá nhân',
+      name: 'Túi dây rút cá nhân',
       category: 'Túi vải',
       price: 35000,
       points: 70,
-      material: 'Vải sơ mi & cotton tái chế',
       description: 'Túi rút nhỏ gọn đựng đồ thể thao, mỹ phẩm hoặc vật dụng mang theo mỗi ngày.',
       icon: 'backpack',
       image: 'assets/images/products/sp-02-drawstring.svg',
@@ -272,7 +270,6 @@
       category: 'Phụ kiện',
       price: 25000,
       points: 50,
-      material: 'Vải áo sơ mi mềm tái chế',
       description: 'Dây buộc tóc êm ái, không làm gãy tóc, màu sắc tối giản dễ phối đồ.',
       icon: 'styler',
       image: 'assets/images/products/sp-03-scrunchie.svg',
@@ -280,11 +277,10 @@
     },
     {
       id: 'SP-04',
-      name: 'Bộ 4 miếng lót ly vải chần',
+      name: 'Bộ 4 miếng lót ly',
       category: 'Gia dụng vải',
       price: 39000,
       points: 80,
-      material: 'Vải cotton dày tái chế',
       description: 'Thấm hút nước tốt, dễ giặt sạch và tái sử dụng lâu dài trên bàn làm việc.',
       icon: 'local_cafe',
       image: 'assets/images/products/sp-04-coasters.svg',
@@ -292,11 +288,10 @@
     },
     {
       id: 'SP-05',
-      name: 'Túi đựng bình nước vải denim',
+      name: 'Túi đựng bình nước',
       category: 'Phụ kiện',
       price: 45000,
       points: 90,
-      material: 'Vải quần jean tái chế',
       description: 'Thiết kế vừa bình 500ml – 750ml, quai xách chắc chắn, phong cách mộc mạc.',
       icon: 'water_bottle',
       image: 'assets/images/products/sp-05-bottle-bag.svg',
@@ -304,11 +299,10 @@
     },
     {
       id: 'SP-06',
-      name: 'Tạp dề vải tái chế đơn giản',
+      name: 'Tạp dề',
       category: 'Gia dụng vải',
       price: 65000,
       points: 130,
-      material: 'Vải kaki & denim tái chế',
       description: 'Tạp dề nấu ăn hoặc pha chế tối giản, có túi trước tiện dụng, dễ vệ sinh.',
       icon: 'checkroom',
       image: 'assets/images/products/sp-06-apron.svg',

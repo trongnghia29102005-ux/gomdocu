@@ -536,7 +536,7 @@
             <div class="flex flex-col gap-space-3">
               ${imgHtml}
               <div class="flex items-center justify-between gap-space-2">
-                <span class="text-caption text-success font-semibold">${reward.material || reward.category}</span>
+                <span class="px-space-3 py-space-1 rounded-pill bg-surface-tint text-on-surface-tint font-label text-caption">${reward.category}</span>
                 <span class="text-caption text-text-muted tabular-nums">Còn ${reward.stock}</span>
               </div>
               <h3 class="font-headline text-headline-sm text-primary-dark">${reward.name}</h3>
@@ -620,7 +620,6 @@
             <h3 class="font-headline text-headline-sm text-primary-dark">${p.name}</h3>
             <span class="font-headline text-headline-sm text-primary tabular-nums whitespace-nowrap">${formatVnd(p.price)}</span>
           </div>
-          <p class="text-caption text-success font-semibold">${p.material}</p>
           <p class="text-body-md text-text-muted">${p.description}</p>
         </div>
         <div class="pt-space-3 border-t border-border-subtle flex flex-col gap-space-3">
