@@ -6,7 +6,7 @@
 (function (global) {
   'use strict';
 
-  const STORAGE_KEY = 'greenwear_app_state_v5';
+  const STORAGE_KEY = 'greenwear_app_state_v6';
   const WEBHOOK_STORAGE_KEY = 'greenwear_gsheet_webhook_url';
 
   const FALLBACK_CONFIG = {
@@ -266,11 +266,11 @@
     },
     {
       id: 'SP-03',
-      name: 'Bộ 3 dây buộc tóc Scrunchie',
+      name: 'Bộ 3 dây cột tóc',
       category: 'Phụ kiện',
       price: 25000,
       points: 50,
-      description: 'Dây buộc tóc êm ái, không làm gãy tóc, màu sắc tối giản dễ phối đồ.',
+      description: 'Dây cột tóc êm ái, không làm gãy tóc, màu sắc tối giản dễ phối đồ.',
       icon: 'styler',
       image: 'assets/images/products/sp-03-scrunchie.svg',
       stock: 50

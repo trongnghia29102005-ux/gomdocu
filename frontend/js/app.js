@@ -548,14 +548,14 @@
               }
             </div>
             <div class="grid grid-cols-2 gap-space-2 pt-space-2">
-              <button type="button" data-redeem-reward="${reward.id}" ${canRedeem ? '' : 'disabled'} class="redeem-reward-btn min-h-[44px] px-space-3 py-space-2 rounded-pill font-label text-label-md ${
+              <button type="button" data-redeem-reward="${reward.id}" ${canRedeem ? '' : 'disabled'} class="redeem-reward-btn min-h-[44px] px-space-2 py-space-2 rounded-pill font-label text-caption whitespace-nowrap ${
                 canRedeem
                   ? 'bg-primary text-on-primary hover:bg-primary-hover cursor-pointer'
                   : 'bg-disabled-bg text-on-disabled cursor-not-allowed'
               }">
                 Đổi ${reward.points}đ
               </button>
-              <button type="button" data-buy-product="${reward.id}" ${reward.stock <= 0 ? 'disabled' : ''} class="buy-product-btn min-h-[44px] px-space-3 py-space-2 rounded-pill font-label text-label-md ${
+              <button type="button" data-buy-product="${reward.id}" ${reward.stock <= 0 ? 'disabled' : ''} class="buy-product-btn min-h-[44px] px-space-2 py-space-2 rounded-pill font-label text-caption whitespace-nowrap ${
                 reward.stock <= 0
                   ? 'bg-disabled-bg text-on-disabled cursor-not-allowed'
                   : 'bg-surface border border-primary text-primary hover:bg-surface-tint cursor-pointer'
