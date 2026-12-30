@@ -38,7 +38,8 @@
       spreadsheetId: '1rpQmqT0-f_v_6EQvAiVLjzClxcAbGQxpIjQR66wNWHQ',
       spreadsheetUrl:
         'https://docs.google.com/spreadsheets/d/1rpQmqT0-f_v_6EQvAiVLjzClxcAbGQxpIjQR66wNWHQ/edit?usp=sharing',
-      webAppUrl: ''
+      webAppUrl:
+        'https://script.google.com/macros/s/AKfycbzYBujp_H9RCFmr4lFVgIEOUdTMPTmORY4HLJIqQw008io9AWtJAwcjYzUMNIsi2lncaA/exec'
     }
   };
 
