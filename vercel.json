@@ -1,20 +1,19 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "version": 2,
-  "name": "greenwear",
-  "cleanUrls": false,
-  "trailingSlash": false,
-  "redirects": [
-    {
-      "source": "/",
-      "destination": "/frontend/index.html",
-      "permanent": false
-    },
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": ".",
+  "rewrites": [
     {
       "source": "/mockup",
-      "destination": "/mockup/index.html",
-      "permanent": false
+      "destination": "/mockup/index.html"
     },
+    {
+      "source": "/mockup/",
+      "destination": "/mockup/index.html"
+    }
+  ],
+  "redirects": [
     {
       "source": "/staff",
       "destination": "/frontend/index.html#nhan-vien",
