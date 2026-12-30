@@ -57,12 +57,6 @@
         title: 'Quyên góp cộng đồng',
         description:
           'Quần áo người lớn, đồ trẻ em, áo khoác còn mặc tốt được giặt sạch, phân loại kỹ và gửi đến các mái ấm, trung tâm bảo trợ xã hội và điểm thiện nguyện tại TP.HCM & các tỉnh lân cận.'
-      },
-      {
-        id: 'recycle',
-        title: 'Tái chế sợi vải',
-        description:
-          'Quần áo cũ không còn mặc được sẽ được chuyển về mạng lưới đối tác tái chế sợi vải xanh của GREENWEAR để giảm rác thải dệt may ra môi trường.'
       }
     ],
     steps: [
