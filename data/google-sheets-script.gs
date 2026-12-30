@@ -1,74 +1,40 @@
 /**
- * GREENWEAR — Google Apps Script nhận dữ liệu Đặt lịch thu gom & Đặt mua đồ tái chế
+ * GREENWEAR — Google Apps Script Đồng Bộ 2 Chiều Web <-> Google Sheet
  * Spreadsheet ID: 1rpQmqT0-f_v_6EQvAiVLjzClxcAbGQxpIjQR66wNWHQ
  *
- * HƯỚNG DẪN CÀI ĐẶT (1 phút):
- * 1. Mở Google Sheet: https://docs.google.com/spreadsheets/d/1rpQmqT0-f_v_6EQvAiVLjzClxcAbGQxpIjQR66wNWHQ/edit
- * 2. Chọn Tiện ích mở rộng (Extensions) -> Apps Script.
- * 3. Xóa mã mặc định và dán toàn bộ nội dung file này vào -> nhấn Lưu (Ctrl + S).
- * 4. Bấm Triển khai (Deploy) -> Tùy chọn triển khai mới (New deployment):
- *    - Chọn loại (Select type): Ứng dụng web (Web app)
- *    - Thực thi với tư cách (Execute as): Tôi (Me)
- *    - Người có quyền truy cập (Who has access): Bất kỳ ai (Anyone)
- * 5. Bấm Triển khai (Deploy), cấp quyền cho Google Sheet và copy URL dạng:
- *    https://script.google.com/macros/s/...../exec
- * 6. Dán URL đó vào mục "webAppUrl" trong data/site-config.json (hoặc gửi lại để gắn cố định lên web).
+ * Hỗ trợ đầy đủ luồng:
+ * 1. Khách click "Đặt lịch miễn phí"        -> Thêm dòng vào DatLichThuGom (Chờ xác nhận)
+ * 2. Nhân viên click "Hoàn tất" (Confirm)   -> Cập nhật đúng Mã đơn: Đã thu gom + kg thực tế + Điểm xanh + Thời gian hoàn thành
+ * 3. Khách/NV hủy đơn hoặc chuyển Đi lấy    -> Cập nhật trạng thái tương ứng trong DatLichThuGom
+ * 4. Khách click "Xác nhận đặt mua"         -> Thêm dòng vào DonHangTaiChe (Đã đặt mua (COD))
+ * 5. Nhân viên click "Confirm hoàn thành"   -> Cập nhật đúng Mã đơn hàng: Đã hoàn thành + Thời gian hoàn thành
  */
 
 const SPREADSHEET_ID = '1rpQmqT0-f_v_6EQvAiVLjzClxcAbGQxpIjQR66wNWHQ';
-
 const SHEET_BOOKINGS = 'DatLichThuGom';
 const SHEET_SHOP_ORDERS = 'DonHangTaiChe';
 
-const BOOKING_HEADERS = [
-  'Thời gian gửi',
-  'Mã đơn',
-  'Họ và tên',
-  'Số điện thoại',
-  'Địa chỉ (TP.HCM)',
-  'Ngày hẹn',
-  'Khung giờ',
-  'Loại quần áo',
-  'Mục đích',
-  'Ước lượng (kg)',
-  'Ghi chú',
-  'Trạng thái'
-];
+function nowVN() {
+  return Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd HH:mm:ss');
+}
 
-const SHOP_ORDER_HEADERS = [
-  'Thời gian gửi',
-  'Mã đơn hàng',
-  'Sản phẩm',
-  'Số lượng',
-  'Đơn giá (VNĐ)',
-  'Tổng tiền (VNĐ)',
-  'Họ và tên',
-  'Số điện thoại',
-  'Địa chỉ giao hàng',
-  'Trạng thái'
-];
-
-function getOrCreateSheet(ss, sheetName, headers) {
-  let sheet = ss.getSheetByName(sheetName);
-  if (!sheet) {
-    sheet = ss.insertSheet(sheetName);
+function findRowById(sheet, idColIndex, targetId) {
+  const lastRow = sheet.getLastRow();
+  if (lastRow < 2 || !targetId) return -1;
+  const values = sheet.getRange(2, idColIndex, lastRow - 1, 1).getValues();
+  for (let i = 0; i < values.length; i++) {
+    if (String(values[i][0]).trim() === String(targetId).trim()) {
+      return i + 2;
+    }
   }
-  if (sheet.getLastRow() === 0) {
-    sheet.appendRow(headers);
-    sheet.getRange(1, 1, 1, headers.length)
-      .setFontWeight('bold')
-      .setBackground('#0F3D6E')
-      .setFontColor('#FFFFFF');
-    sheet.setFrozenRows(1);
-  }
-  return sheet;
+  return -1;
 }
 
 function doGet() {
   return ContentService
     .createTextOutput(JSON.stringify({
       ok: true,
-      service: 'GREENWEAR Google Sheets Sync',
+      service: 'GREENWEAR Google Sheets Sync v2',
       spreadsheetId: SPREADSHEET_ID
     }))
     .setMimeType(ContentService.MimeType.JSON);
@@ -77,49 +43,71 @@ function doGet() {
 function doPost(e) {
   try {
     const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';
-    const payload = JSON.parse(raw);
+    const p = JSON.parse(raw);
     const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-    const now = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd HH:mm:ss');
+    const ts = nowVN();
 
-    if (payload.type === 'booking') {
-      const sheet = getOrCreateSheet(ss, SHEET_BOOKINGS, BOOKING_HEADERS);
-      const itemsText = Array.isArray(payload.items) ? payload.items.join(', ') : (payload.items || '');
+    if (p.type === 'booking') {
+      const sheet = ss.getSheetByName(SHEET_BOOKINGS);
+      const itemsText = Array.isArray(p.items) ? p.items.join(', ') : (p.items || '');
       sheet.appendRow([
-        now,
-        payload.id || '',
-        payload.fullname || '',
-        "'" + (payload.phone || ''),
-        payload.address || '',
-        payload.date || '',
-        payload.timeslot || '',
+        ts,
+        p.id || '',
+        p.fullname || '',
+        "'" + (p.phone || ''),
+        p.address || '',
+        p.date || '',
+        p.timeslot || '',
         itemsText,
-        payload.purpose || '',
-        payload.estimatedKg || '',
-        payload.note || '',
-        payload.status || 'Chờ xác nhận'
+        p.purpose || '',
+        p.estimatedKg || '',
+        p.note || '',
+        p.status || 'Chờ xác nhận',
+        '',
+        '',
+        ''
       ]);
-    } else if (payload.type === 'shop_order') {
-      const sheet = getOrCreateSheet(ss, SHEET_SHOP_ORDERS, SHOP_ORDER_HEADERS);
+    } else if (p.type === 'booking_status' || p.type === 'booking_confirm') {
+      const sheet = ss.getSheetByName(SHEET_BOOKINGS);
+      const row = findRowById(sheet, 2, p.id); // Cột B = Mã đơn
+      if (row > 0) {
+        sheet.getRange(row, 12).setValue(p.status || 'Đã thu gom'); // Cột L = Trạng thái
+        if (p.actualKg !== undefined && p.actualKg !== null) {
+          sheet.getRange(row, 13).setValue(p.actualKg); // Cột M = Số kg thực tế
+        }
+        if (p.pointsEarned !== undefined && p.pointsEarned !== null) {
+          sheet.getRange(row, 14).setValue(p.pointsEarned); // Cột N = Điểm xanh (+)
+        }
+        if (p.type === 'booking_confirm' || p.status === 'Đã thu gom') {
+          sheet.getRange(row, 15).setValue(p.completedAt || ts); // Cột O = Thời gian hoàn thành
+        }
+      }
+    } else if (p.type === 'shop_order') {
+      const sheet = ss.getSheetByName(SHEET_SHOP_ORDERS);
       sheet.appendRow([
-        now,
-        payload.id || '',
-        payload.productName || '',
-        payload.quantity || 1,
-        payload.unitPrice || 0,
-        payload.totalPrice || 0,
-        payload.fullname || '',
-        "'" + (payload.phone || ''),
-        payload.address || '',
-        payload.status || 'Đã đặt mua (COD)'
+        ts,
+        p.id || '',
+        p.productName || '',
+        p.quantity || 1,
+        p.unitPrice || 0,
+        p.totalPrice || 0,
+        p.fullname || '',
+        "'" + (p.phone || ''),
+        p.address || '',
+        p.status || 'Đã đặt mua (COD)',
+        ''
       ]);
-    } else {
-      return ContentService
-        .createTextOutput(JSON.stringify({ ok: false, error: 'Unknown payload type' }))
-        .setMimeType(ContentService.MimeType.JSON);
+    } else if (p.type === 'shop_order_confirm') {
+      const sheet = ss.getSheetByName(SHEET_SHOP_ORDERS);
+      const row = findRowById(sheet, 2, p.id); // Cột B = Mã đơn hàng
+      if (row > 0) {
+        sheet.getRange(row, 10).setValue('Đã hoàn thành'); // Cột J = Trạng thái
+        sheet.getRange(row, 11).setValue(p.completedAt || ts); // Cột K = Thời gian hoàn thành
+      }
     }
 
     return ContentService
-      .createTextOutput(JSON.stringify({ ok: true, type: payload.type, savedAt: now }))
+      .createTextOutput(JSON.stringify({ ok: true, type: p.type, updatedAt: ts }))
       .setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService

@@ -763,6 +763,42 @@
           </tr>`;
       })
       .join('');
+
+    const shopTbody = document.getElementById('staffShopOrdersTbody');
+    if (shopTbody) {
+      const shopOrders = GreenwearStore.state.shopOrders || [];
+      if (shopOrders.length === 0) {
+        shopTbody.innerHTML = `<tr><td colspan="6" class="py-space-6 px-space-4 text-center text-caption text-text-muted">Chưa có đơn mua đồ tái chế nào. Khi khách đặt mua ở tab Đồ tái chế, đơn sẽ hiện tại đây và tự đẩy lên Google Sheet.</td></tr>`;
+      } else {
+        shopTbody.innerHTML = shopOrders
+          .map((o) => {
+            const done = o.status === 'Đã hoàn thành';
+            return `
+              <tr class="hover:bg-surface-tint/60">
+                <td class="py-space-4 px-space-4 font-label text-label-md text-primary-dark tabular-nums">${o.id}</td>
+                <td class="py-space-4 px-space-4">
+                  <p class="font-label text-label-md text-primary-dark">${o.fullname} • ${o.phone}</p>
+                  <p class="text-caption text-text-muted">${o.address}</p>
+                </td>
+                <td class="py-space-4 px-space-4 text-caption text-text-muted">${o.productName} × <strong>${o.quantity}</strong></td>
+                <td class="py-space-4 px-space-4 font-label text-label-md text-primary-dark tabular-nums">${formatVnd(o.totalPrice)}</td>
+                <td class="py-space-4 px-space-4">
+                  <span class="px-space-3 py-space-1 rounded-pill ${
+                    done ? 'bg-success-bg text-on-success-bg' : 'bg-accent text-on-accent'
+                  } font-label text-label-md whitespace-nowrap">${o.status}</span>
+                </td>
+                <td class="py-space-4 px-space-4 text-right">
+                  ${
+                    done
+                      ? `<span class="inline-flex items-center min-h-[40px] px-space-4 py-space-1 rounded-pill bg-success-bg text-on-success-bg font-label text-label-md whitespace-nowrap">Đã xác nhận</span>`
+                      : `<button type="button" data-confirm-shop-order="${o.id}" class="confirm-shop-order-btn min-h-[44px] px-space-4 py-space-2 rounded-pill bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer whitespace-nowrap">Confirm hoàn thành</button>`
+                  }
+                </td>
+              </tr>`;
+          })
+          .join('');
+      }
+    }
   }
 
   // =========================================================================
@@ -833,9 +869,19 @@
         const kg = kgInput ? Number(kgInput.value) : 0;
         const result = GreenwearStore.completeOrder(id, kg);
         if (result) {
-          showToast(`Hoàn tất đơn ${id} (${kg} kg) • Đã cộng +${result.points} Điểm xanh!`);
+          showToast(`Hoàn tất đơn ${id} (${kg} kg) • Đã cộng +${result.points} Điểm xanh & đồng bộ Sheet!`);
         } else {
           showToast('Vui lòng nhập số kg thực tế lớn hơn 0.');
+        }
+        return;
+      }
+
+      // Staff confirm recycled shop order completed
+      const confirmShopBtn = e.target.closest('.confirm-shop-order-btn');
+      if (confirmShopBtn) {
+        const id = confirmShopBtn.getAttribute('data-confirm-shop-order');
+        if (GreenwearStore.confirmShopOrder(id)) {
+          showToast(`Đã Confirm hoàn thành đơn ${id} và đồng bộ lên Google Sheet!`);
         }
       }
     });

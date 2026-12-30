@@ -480,6 +480,7 @@
       order.status = 'Đã hủy';
       this._saveToStorage();
       this._notify();
+      this.syncToGoogleSheet('booking_status', { id: order.id, status: order.status });
       return true;
     },
 
@@ -489,6 +490,7 @@
       order.status = 'Đang đến lấy';
       this._saveToStorage();
       this._notify();
+      this.syncToGoogleSheet('booking_status', { id: order.id, status: order.status });
       return true;
     },
 
@@ -515,6 +517,13 @@
 
       this._saveToStorage();
       this._notify();
+      this.syncToGoogleSheet('booking_confirm', {
+        id: order.id,
+        status: order.status,
+        actualKg: kg,
+        pointsEarned: points,
+        completedAt: order.completedAt
+      });
       return { order, points };
     },
 
@@ -573,6 +582,21 @@
       this._notify();
       this.syncToGoogleSheet('shop_order', shopOrder);
       return { ok: true, order: shopOrder };
+    },
+
+    confirmShopOrder(orderId) {
+      const order = (this.state.shopOrders || []).find((o) => o.id === orderId);
+      if (!order || order.status === 'Đã hoàn thành') return false;
+      order.status = 'Đã hoàn thành';
+      order.completedAt = formatNow();
+      this._saveToStorage();
+      this._notify();
+      this.syncToGoogleSheet('shop_order_confirm', {
+        id: order.id,
+        status: order.status,
+        completedAt: order.completedAt
+      });
+      return true;
     },
 
     loginStaff(identifier, password) {
