@@ -329,7 +329,7 @@
       code: '0708004',
       email: '0708004@greenwear.vn',
       password: 'rabbittt',
-      name: 'Nhân viên 0708004',
+      name: 'Lê Thị Ngọc Quỳnh',
       zone: 'TP.HCM'
     }
   ];
