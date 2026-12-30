@@ -518,34 +518,51 @@
     document.getElementById('mobilePointsPill').textContent = `${balance} điểm`;
 
     const grid = document.getElementById('rewardsGrid');
-    grid.innerHTML = GreenwearStore.state.rewards
+    const items = GreenwearStore.state.products || GreenwearStore.state.rewards || [];
+    grid.innerHTML = items
       .map((reward) => {
         const canRedeem = balance >= reward.points && reward.stock > 0;
         const missing = Math.max(0, reward.points - balance);
+        const imgHtml = reward.image
+          ? `<div class="relative h-44 rounded-card overflow-hidden bg-surface border border-border-subtle">
+               <img src="${reward.image}" alt="${reward.name}" loading="lazy" class="w-full h-full object-cover">
+               <span class="absolute top-space-3 left-space-3 px-space-3 py-space-1 rounded-pill ${
+                 canRedeem ? 'bg-success-bg text-on-success-bg' : 'bg-surface/95 border border-border-subtle text-primary-dark'
+               } font-label text-label-md tabular-nums shadow-sm">${reward.points} điểm</span>
+             </div>`
+          : '';
         return `
           <article class="md:col-span-4 bg-background rounded-card border border-border-subtle p-space-6 flex flex-col justify-between gap-space-4">
-            <div class="flex flex-col gap-space-2">
+            <div class="flex flex-col gap-space-3">
+              ${imgHtml}
               <div class="flex items-center justify-between gap-space-2">
-                <span class="px-space-3 py-space-1 rounded-pill ${
-                  canRedeem ? 'bg-success-bg text-on-success-bg' : 'bg-surface border border-border-subtle text-primary-dark'
-                } font-label text-label-md tabular-nums">${reward.points} điểm</span>
-                <span class="text-caption text-text-muted">Còn ${reward.stock}</span>
+                <span class="text-caption text-success font-semibold">${reward.material || reward.category}</span>
+                <span class="text-caption text-text-muted tabular-nums">Còn ${reward.stock}</span>
               </div>
               <h3 class="font-headline text-headline-sm text-primary-dark">${reward.name}</h3>
               <p class="text-caption text-text-muted">${reward.description}</p>
               ${
                 canRedeem
-                  ? `<p class="text-caption text-success font-semibold">Đủ điểm để đổi ngay.</p>`
-                  : `<p class="text-caption text-error font-semibold tabular-nums">Còn thiếu ${missing} điểm nữa để đổi</p>`
+                  ? `<p class="text-caption text-success font-semibold">Đủ điểm để đổi ngay (hoặc mua ${formatVnd(reward.price)}).</p>`
+                  : `<p class="text-caption text-error font-semibold tabular-nums">Còn thiếu ${missing} điểm nữa để đổi (hoặc mua ${formatVnd(reward.price)})</p>`
               }
             </div>
-            <button type="button" data-redeem-reward="${reward.id}" ${canRedeem ? '' : 'disabled'} class="redeem-reward-btn w-full min-h-[44px] px-space-4 py-space-2 rounded-pill font-label text-label-lg ${
-              canRedeem
-                ? 'bg-primary text-on-primary hover:bg-primary-hover cursor-pointer'
-                : 'bg-disabled-bg text-on-disabled cursor-not-allowed'
-            }">
-              Đổi
-            </button>
+            <div class="grid grid-cols-2 gap-space-2 pt-space-2">
+              <button type="button" data-redeem-reward="${reward.id}" ${canRedeem ? '' : 'disabled'} class="redeem-reward-btn min-h-[44px] px-space-3 py-space-2 rounded-pill font-label text-label-md ${
+                canRedeem
+                  ? 'bg-primary text-on-primary hover:bg-primary-hover cursor-pointer'
+                  : 'bg-disabled-bg text-on-disabled cursor-not-allowed'
+              }">
+                Đổi ${reward.points}đ
+              </button>
+              <button type="button" data-buy-product="${reward.id}" ${reward.stock <= 0 ? 'disabled' : ''} class="buy-product-btn min-h-[44px] px-space-3 py-space-2 rounded-pill font-label text-label-md ${
+                reward.stock <= 0
+                  ? 'bg-disabled-bg text-on-disabled cursor-not-allowed'
+                  : 'bg-surface border border-primary text-primary hover:bg-surface-tint cursor-pointer'
+              }">
+                Mua ${formatVnd(reward.price)}
+              </button>
+            </div>
           </article>`;
       })
       .join('');
@@ -582,10 +599,13 @@
 
   function buildProductCardHtml(p) {
     const outOfStock = p.stock <= 0;
+    const balance = GreenwearStore.state.pointsBalance || 0;
+    const canRedeem = !outOfStock && p.points && balance >= p.points;
     const mediaHtml = p.image
       ? `<div class="relative h-48 rounded-card overflow-hidden bg-background border border-border-subtle">
            <img src="${p.image}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover">
            <span class="absolute top-space-3 left-space-3 px-space-3 py-space-1 rounded-pill bg-surface/95 border border-border-subtle text-primary-dark font-label text-caption shadow-sm">${p.category}</span>
+           ${p.points ? `<span class="absolute top-space-3 right-space-3 px-space-3 py-space-1 rounded-pill bg-accent text-on-accent font-label text-caption tabular-nums shadow-sm">hoặc ${p.points} điểm</span>` : ''}
          </div>`
       : `<div class="h-44 rounded-card bg-background border border-border-subtle flex flex-col items-center justify-center gap-space-2 text-primary">
            <span class="material-symbols-outlined text-[40px]" aria-hidden="true">${p.icon || 'shopping_bag'}</span>
@@ -603,15 +623,27 @@
           <p class="text-caption text-success font-semibold">${p.material}</p>
           <p class="text-body-md text-text-muted">${p.description}</p>
         </div>
-        <div class="pt-space-3 border-t border-border-subtle flex items-center justify-between gap-space-3">
-          <span class="text-caption text-text-muted tabular-nums">Còn ${p.stock} sản phẩm</span>
-          <button type="button" data-buy-product="${p.id}" ${outOfStock ? 'disabled' : ''} class="buy-product-btn min-h-[44px] px-space-6 py-space-2 rounded-pill font-label text-label-md ${
-            outOfStock
-              ? 'bg-disabled-bg text-on-disabled cursor-not-allowed'
-              : 'bg-primary text-on-primary hover:bg-primary-hover cursor-pointer'
-          }">
-            ${outOfStock ? 'Hết hàng' : 'Đặt mua'}
-          </button>
+        <div class="pt-space-3 border-t border-border-subtle flex flex-col gap-space-3">
+          <div class="flex items-center justify-between text-caption text-text-muted">
+            <span class="tabular-nums">Còn ${p.stock} sản phẩm</span>
+            ${p.points ? `<span class="text-success font-semibold tabular-nums">Đổi ${p.points} Điểm xanh</span>` : ''}
+          </div>
+          <div class="grid grid-cols-2 gap-space-2">
+            <button type="button" data-buy-product="${p.id}" ${outOfStock ? 'disabled' : ''} class="buy-product-btn min-h-[44px] px-space-3 py-space-2 rounded-pill font-label text-label-md ${
+              outOfStock
+                ? 'bg-disabled-bg text-on-disabled cursor-not-allowed'
+                : 'bg-primary text-on-primary hover:bg-primary-hover cursor-pointer'
+            }">
+              ${outOfStock ? 'Hết hàng' : 'Đặt mua'}
+            </button>
+            <button type="button" data-redeem-reward="${p.id}" ${canRedeem ? '' : 'disabled'} title="${canRedeem ? 'Đổi bằng Điểm xanh' : `Cần ${p.points} Điểm xanh (hiện có ${balance})`}" class="redeem-reward-btn min-h-[44px] px-space-3 py-space-2 rounded-pill font-label text-label-md ${
+              canRedeem
+                ? 'bg-accent text-on-accent hover:bg-surface-tint cursor-pointer'
+                : 'bg-disabled-bg text-on-disabled cursor-not-allowed'
+            }">
+              Đổi ${p.points} điểm
+            </button>
+          </div>
         </div>
       </article>`;
   }
@@ -833,7 +865,7 @@
       const redeemBtn = e.target.closest('.redeem-reward-btn');
       if (redeemBtn && !redeemBtn.disabled) {
         const rewardId = redeemBtn.getAttribute('data-redeem-reward');
-        const reward = GreenwearStore.state.rewards.find((r) => r.id === rewardId);
+        const reward = (GreenwearStore.state.products || GreenwearStore.state.rewards || []).find((r) => r.id === rewardId);
         if (!reward) return;
         uiState.pendingRedeemRewardId = rewardId;
         document.getElementById('redeemModalDesc').innerHTML =

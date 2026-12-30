@@ -6,7 +6,7 @@
 (function (global) {
   'use strict';
 
-  const STORAGE_KEY = 'greenwear_app_state_v3';
+  const STORAGE_KEY = 'greenwear_app_state_v4';
   const WEBHOOK_STORAGE_KEY = 'greenwear_gsheet_webhook_url';
 
   const FALLBACK_CONFIG = {
@@ -247,6 +247,7 @@
       name: 'Túi tote vải tái chế trơn',
       category: 'Túi vải',
       price: 49000,
+      points: 100,
       material: 'Vải cotton & denim tái chế',
       description: 'Túi vải đơn giản, bền nhẹ, phù hợp đi học, đi làm hoặc đi chợ hằng ngày.',
       icon: 'shopping_bag',
@@ -258,6 +259,7 @@
       name: 'Túi dây rút đựng đồ cá nhân',
       category: 'Túi vải',
       price: 35000,
+      points: 70,
       material: 'Vải sơ mi & cotton tái chế',
       description: 'Túi rút nhỏ gọn đựng đồ thể thao, mỹ phẩm hoặc vật dụng mang theo mỗi ngày.',
       icon: 'backpack',
@@ -269,6 +271,7 @@
       name: 'Bộ 3 dây buộc tóc Scrunchie',
       category: 'Phụ kiện',
       price: 25000,
+      points: 50,
       material: 'Vải áo sơ mi mềm tái chế',
       description: 'Dây buộc tóc êm ái, không làm gãy tóc, màu sắc tối giản dễ phối đồ.',
       icon: 'styler',
@@ -280,6 +283,7 @@
       name: 'Bộ 4 miếng lót ly vải chần',
       category: 'Gia dụng vải',
       price: 39000,
+      points: 80,
       material: 'Vải cotton dày tái chế',
       description: 'Thấm hút nước tốt, dễ giặt sạch và tái sử dụng lâu dài trên bàn làm việc.',
       icon: 'local_cafe',
@@ -291,6 +295,7 @@
       name: 'Túi đựng bình nước vải denim',
       category: 'Phụ kiện',
       price: 45000,
+      points: 90,
       material: 'Vải quần jean tái chế',
       description: 'Thiết kế vừa bình 500ml – 750ml, quai xách chắc chắn, phong cách mộc mạc.',
       icon: 'water_bottle',
@@ -302,6 +307,7 @@
       name: 'Tạp dề vải tái chế đơn giản',
       category: 'Gia dụng vải',
       price: 65000,
+      points: 130,
       material: 'Vải kaki & denim tái chế',
       description: 'Tạp dề nấu ăn hoặc pha chế tối giản, có túi trước tiện dụng, dễ vệ sinh.',
       icon: 'checkroom',
@@ -380,7 +386,7 @@
         const initialPoints = seedOrders.reduce((sum, o) => sum + (o.pointsEarned || 0), 0);
         this.state = {
           orders: seedOrders,
-          rewards: seedRewards.rewards,
+          rewards: seedProducts,
           products: seedProducts,
           shopOrders: [],
           pointsBalance: initialPoints,
@@ -542,30 +548,31 @@
     },
 
     redeemReward(rewardId) {
-      const reward = this.state.rewards.find((r) => r.id === rewardId);
-      if (!reward) return { ok: false, message: 'Không tìm thấy phần quà.' };
-      if (reward.stock <= 0) return { ok: false, message: 'Phần quà hiện đã hết hàng.' };
-      if (this.state.pointsBalance < reward.points) {
+      const product = (this.state.products || []).find((r) => r.id === rewardId);
+      if (!product) return { ok: false, message: 'Không tìm thấy sản phẩm đổi điểm.' };
+      if (product.stock <= 0) return { ok: false, message: 'Sản phẩm hiện đã hết hàng.' };
+      if (this.state.pointsBalance < product.points) {
         return {
           ok: false,
-          message: `Bạn còn thiếu ${reward.points - this.state.pointsBalance} điểm để đổi quà này.`
+          message: `Bạn còn thiếu ${product.points - this.state.pointsBalance} điểm để đổi sản phẩm này.`
         };
       }
 
-      this.state.pointsBalance -= reward.points;
-      reward.stock -= 1;
+      this.state.pointsBalance -= product.points;
+      product.stock -= 1;
+      this.state.rewards = this.state.products;
       const code = 'GW-GIFT-' + Math.floor(100000 + Math.random() * 900000);
       this.state.pointsHistory.unshift({
         id: 'HIS-' + Date.now(),
         type: 'redeem',
-        title: `Đổi quà: ${reward.name} (Mã: ${code})`,
-        points: -reward.points,
+        title: `Đổi đồ tái chế: ${product.name} (Mã: ${code})`,
+        points: -product.points,
         date: formatNow()
       });
 
       this._saveToStorage();
       this._notify();
-      return { ok: true, reward, code };
+      return { ok: true, reward: product, code };
     },
 
     createShopOrder(payload) {
