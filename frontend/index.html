@@ -590,6 +590,27 @@
         <!-- Thống kê nhanh cho nhân viên -->
         <div id="staffStatsRow" class="grid grid-cols-2 md:grid-cols-4 gap-space-4"></div>
 
+        <!-- Kết nối Google Sheet quản lý dữ liệu -->
+        <div class="bg-surface rounded-card border border-border-subtle p-space-6 shadow-[0_4px_16px_rgba(15,61,110,0.06)] flex flex-col gap-space-4">
+          <div class="flex flex-wrap items-center justify-between gap-space-3">
+            <div>
+              <h3 class="font-headline text-headline-sm text-primary-dark">Đồng bộ Google Sheet (Đặt lịch &amp; Đặt hàng)</h3>
+              <p class="text-caption text-text-muted">Tự động lưu tên, SĐT, địa chỉ, loại đồ &amp; đơn mua vào Google Sheet quản lý.</p>
+            </div>
+            <a id="openGoogleSheetLink" href="https://docs.google.com/spreadsheets/d/1rpQmqT0-f_v_6EQvAiVLjzClxcAbGQxpIjQR66wNWHQ/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-space-2 min-h-[40px] px-space-4 py-space-1 rounded-pill bg-success-bg text-on-success-bg font-label text-label-md hover:opacity-90">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">table_view</span>
+              Mở Google Sheet
+            </a>
+          </div>
+          <div class="flex flex-col md:flex-row gap-space-3">
+            <input type="url" id="gsheetWebhookInput" placeholder="Dán Apps Script Web App URL (https://script.google.com/macros/s/.../exec)" class="flex-1 min-h-[44px] px-space-4 py-space-2 rounded-input border border-border-input text-text-main text-caption">
+            <button type="button" id="saveGsheetWebhookBtn" class="min-h-[44px] px-space-6 py-space-2 rounded-pill bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer whitespace-nowrap">
+              Lưu kết nối
+            </button>
+          </div>
+          <p id="gsheetStatusText" class="text-caption text-text-muted"></p>
+        </div>
+
         <!-- Bảng đơn hàng -->
         <div class="overflow-x-auto rounded-card border border-border-subtle bg-surface shadow-[0_4px_16px_rgba(15,61,110,0.06)]">
           <table class="w-full text-left border-collapse min-w-[780px]">

@@ -7,6 +7,7 @@
   'use strict';
 
   const STORAGE_KEY = 'greenwear_app_state_v3';
+  const WEBHOOK_STORAGE_KEY = 'greenwear_gsheet_webhook_url';
 
   const FALLBACK_CONFIG = {
     brandName: 'GREENWEAR',
@@ -32,7 +33,13 @@
       { value: '08:00 - 11:30', label: 'Sáng (08:00 - 11:30)' },
       { value: '13:30 - 17:00', label: 'Chiều (13:30 - 17:00)' },
       { value: '18:00 - 20:30', label: 'Tối (18:00 - 20:30)' }
-    ]
+    ],
+    googleSheets: {
+      spreadsheetId: '1rpQmqT0-f_v_6EQvAiVLjzClxcAbGQxpIjQR66wNWHQ',
+      spreadsheetUrl:
+        'https://docs.google.com/spreadsheets/d/1rpQmqT0-f_v_6EQvAiVLjzClxcAbGQxpIjQR66wNWHQ/edit?usp=sharing',
+      webAppUrl: ''
+    }
   };
 
   const FALLBACK_ITEMS = {
@@ -405,6 +412,41 @@
       return (this.config.communityTotalKgBase || 14820) + collectedKg;
     },
 
+    getGoogleSheetWebhookUrl() {
+      const configured =
+        (this.config && this.config.googleSheets && this.config.googleSheets.webAppUrl) || '';
+      if (configured.trim()) return configured.trim();
+      try {
+        return (localStorage.getItem(WEBHOOK_STORAGE_KEY) || '').trim();
+      } catch (_) {
+        return '';
+      }
+    },
+
+    setGoogleSheetWebhookUrl(url) {
+      try {
+        localStorage.setItem(WEBHOOK_STORAGE_KEY, (url || '').trim());
+      } catch (_) {
+        // ignore
+      }
+    },
+
+    async syncToGoogleSheet(type, record) {
+      const url = this.getGoogleSheetWebhookUrl();
+      if (!url) return { sent: false, reason: 'not_configured' };
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(Object.assign({ type }, record))
+        });
+        return { sent: true };
+      } catch (err) {
+        return { sent: false, reason: String(err) };
+      }
+    },
+
     createOrder(payload) {
       const nextNum = this.state.orders.length + 1;
       const id = `GW-2026-${String(nextNum).padStart(3, '0')}`;
@@ -428,6 +470,7 @@
       this.state.orders.unshift(newOrder);
       this._saveToStorage();
       this._notify();
+      this.syncToGoogleSheet('booking', newOrder);
       return newOrder;
     },
 
@@ -528,6 +571,7 @@
       this.state.shopOrders.unshift(shopOrder);
       this._saveToStorage();
       this._notify();
+      this.syncToGoogleSheet('shop_order', shopOrder);
       return { ok: true, order: shopOrder };
     },
 

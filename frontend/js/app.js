@@ -705,6 +705,16 @@
       </div>
     `;
 
+    const sheetUrl = GreenwearStore.getGoogleSheetWebhookUrl();
+    const webhookInput = document.getElementById('gsheetWebhookInput');
+    const sheetStatus = document.getElementById('gsheetStatusText');
+    if (webhookInput && sheetStatus) {
+      if (!webhookInput.value && sheetUrl) webhookInput.value = sheetUrl;
+      sheetStatus.textContent = sheetUrl
+        ? 'Trạng thái: Đã kết nối Apps Script — mọi đơn đặt lịch & đặt hàng mới sẽ tự động ghi vào Google Sheet.'
+        : 'Trạng thái: Chưa gắn Apps Script Web App URL (xem file data/google-sheets-script.gs để triển khai trong 1 phút).';
+    }
+
     const tbody = document.getElementById('staffOrdersTbody');
     tbody.innerHTML = orders
       .map((order) => {
@@ -962,6 +972,13 @@
     document.getElementById('staffLogoutBtn').addEventListener('click', () => {
       GreenwearStore.logoutStaff();
       showToast('Đã đăng xuất khỏi Cổng Nhân viên.');
+    });
+
+    document.getElementById('saveGsheetWebhookBtn').addEventListener('click', () => {
+      const val = document.getElementById('gsheetWebhookInput').value.trim();
+      GreenwearStore.setGoogleSheetWebhookUrl(val);
+      renderStaffFrame();
+      showToast(val ? 'Đã lưu URL đồng bộ Google Sheet!' : 'Đã xóa URL đồng bộ Google Sheet.');
     });
 
     // Reset demo data

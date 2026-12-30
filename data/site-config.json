@@ -21,5 +21,10 @@
     { "value": "08:00 - 11:30", "label": "Sáng (08:00 - 11:30)" },
     { "value": "13:30 - 17:00", "label": "Chiều (13:30 - 17:00)" },
     { "value": "18:00 - 20:30", "label": "Tối (18:00 - 20:30)" }
-  ]
+  ],
+  "googleSheets": {
+    "spreadsheetId": "1rpQmqT0-f_v_6EQvAiVLjzClxcAbGQxpIjQR66wNWHQ",
+    "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1rpQmqT0-f_v_6EQvAiVLjzClxcAbGQxpIjQR66wNWHQ/edit?usp=sharing",
+    "webAppUrl": ""
+  }
 }
