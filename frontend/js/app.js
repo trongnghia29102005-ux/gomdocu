@@ -10,7 +10,7 @@
 (function () {
   'use strict';
 
-  const VALID_FRAMES = ['gioi-thieu', 'dat-lich', 'don-cua-toi', 'diem-xanh', 'nhan-vien'];
+  const VALID_FRAMES = ['gioi-thieu', 'dat-lich', 'don-cua-toi', 'diem-xanh', 'cua-hang', 'nhan-vien'];
 
   const uiState = {
     activeFrame: 'gioi-thieu',
@@ -21,6 +21,8 @@
     forceEmptyOrders: false,
     pendingCancelOrderId: null,
     pendingRedeemRewardId: null,
+    shopCategoryFilter: 'all',
+    pendingBuyProductId: null,
     mobileBookingStep: 1,
     uploadedPhotoCount: 0
   };
@@ -86,6 +88,7 @@
       'dat-lich': 'Đặt lịch thu gom quần áo miễn phí — GREENWEAR',
       'don-cua-toi': 'Đơn của tôi — GREENWEAR',
       'diem-xanh': 'Điểm xanh & Đổi quà — GREENWEAR',
+      'cua-hang': 'Cửa hàng đồ tái chế — GREENWEAR',
       'nhan-vien': 'Cổng Nhân viên Thu gom — GREENWEAR'
     };
     document.title = titles[frameName];
@@ -571,6 +574,82 @@
   }
 
   // =========================================================================
+  // FRAME 5B: CỬA HÀNG ĐỒ TÁI CHẾ (#cua-hang)
+  // =========================================================================
+  function formatVnd(amount) {
+    return Number(amount || 0).toLocaleString('vi-VN') + 'đ';
+  }
+
+  function renderShopFrame() {
+    const grid = document.getElementById('shopProductsGrid');
+    const products = (GreenwearStore.state.products || []).filter(
+      (p) => uiState.shopCategoryFilter === 'all' || p.category === uiState.shopCategoryFilter
+    );
+
+    grid.innerHTML = products
+      .map((p) => {
+        const outOfStock = p.stock <= 0;
+        return `
+          <article class="md:col-span-4 bg-surface rounded-card border border-border-subtle p-space-6 shadow-[0_4px_16px_rgba(15,61,110,0.06)] flex flex-col justify-between gap-space-4">
+            <div class="flex flex-col gap-space-3">
+              <div class="h-36 rounded-card bg-background border border-border-subtle flex flex-col items-center justify-center gap-space-2 text-primary">
+                <span class="material-symbols-outlined text-[40px]" aria-hidden="true">${p.icon || 'shopping_bag'}</span>
+                <span class="px-space-3 py-space-1 rounded-pill bg-surface-tint text-on-surface-tint font-label text-caption">${p.category}</span>
+              </div>
+              <div class="flex items-start justify-between gap-space-2">
+                <h3 class="font-headline text-headline-sm text-primary-dark">${p.name}</h3>
+                <span class="font-headline text-headline-sm text-primary tabular-nums whitespace-nowrap">${formatVnd(p.price)}</span>
+              </div>
+              <p class="text-caption text-success font-semibold">${p.material}</p>
+              <p class="text-body-md text-text-muted">${p.description}</p>
+            </div>
+            <div class="pt-space-3 border-t border-border-subtle flex items-center justify-between gap-space-3">
+              <span class="text-caption text-text-muted tabular-nums">Còn ${p.stock} sản phẩm</span>
+              <button type="button" data-buy-product="${p.id}" ${outOfStock ? 'disabled' : ''} class="buy-product-btn min-h-[44px] px-space-6 py-space-2 rounded-pill font-label text-label-md ${
+                outOfStock
+                  ? 'bg-disabled-bg text-on-disabled cursor-not-allowed'
+                  : 'bg-primary text-on-primary hover:bg-primary-hover cursor-pointer'
+              }">
+                ${outOfStock ? 'Hết hàng' : 'Đặt mua'}
+              </button>
+            </div>
+          </article>`;
+      })
+      .join('');
+
+    const ordersSec = document.getElementById('shopOrdersSection');
+    const ordersList = document.getElementById('shopOrdersList');
+    const shopOrders = GreenwearStore.state.shopOrders || [];
+    if (shopOrders.length === 0) {
+      ordersSec.hidden = true;
+      return;
+    }
+    ordersSec.hidden = false;
+    ordersList.innerHTML = shopOrders
+      .map(
+        (o) => `
+      <div class="flex flex-wrap items-center justify-between gap-space-3 p-space-4 rounded-card bg-background border border-border-subtle">
+        <div>
+          <p class="font-label text-label-md text-primary-dark">${o.id} • ${o.productName} × ${o.quantity}</p>
+          <p class="text-caption text-text-muted">${o.fullname} (${o.phone}) • ${o.address} • ${o.date}</p>
+        </div>
+        <div class="text-right">
+          <span class="font-label text-label-lg text-primary-dark tabular-nums block">${formatVnd(o.totalPrice)}</span>
+          <span class="text-caption text-success font-semibold">${o.status}</span>
+        </div>
+      </div>`
+      )
+      .join('');
+  }
+
+  function updateShopBuyModalTotal() {
+    const product = (GreenwearStore.state.products || []).find((p) => p.id === uiState.pendingBuyProductId);
+    if (!product) return;
+    const qty = Math.max(1, parseInt(document.getElementById('shopBuyQty').value || '1', 10));
+    document.getElementById('shopBuyTotalDisplay').textContent = formatVnd(product.price * qty);
+  }
+
+  // =========================================================================
   // FRAME 5: CỔNG NHÂN VIÊN THU GOM
   // =========================================================================
   function renderStaffFrame() {
@@ -704,6 +783,22 @@
         return;
       }
 
+      // Open buy recycled product modal
+      const buyBtn = e.target.closest('.buy-product-btn');
+      if (buyBtn && !buyBtn.disabled) {
+        const prodId = buyBtn.getAttribute('data-buy-product');
+        const prod = (GreenwearStore.state.products || []).find((p) => p.id === prodId);
+        if (!prod) return;
+        uiState.pendingBuyProductId = prodId;
+        document.getElementById('shopBuyProductName').textContent = `${prod.name} (${formatVnd(prod.price)} / cái)`;
+        document.getElementById('shopBuyQty').value = '1';
+        document.getElementById('shopBuyQty').max = String(prod.stock);
+        document.getElementById('shopBuyError').hidden = true;
+        updateShopBuyModalTotal();
+        document.getElementById('shopBuyModal').hidden = false;
+        return;
+      }
+
       // Staff start pickup
       const pickupBtn = e.target.closest('.staff-pickup-btn');
       if (pickupBtn) {
@@ -788,6 +883,60 @@
       uiState.pendingRedeemRewardId = null;
     });
 
+    // Shop category filters & Buy modal
+    document.getElementById('shopCategoryFilters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.shop-cat-btn');
+      if (!btn) return;
+      uiState.shopCategoryFilter = btn.getAttribute('data-shop-cat');
+      document.querySelectorAll('.shop-cat-btn').forEach((b) => {
+        const active = b === btn;
+        b.className = active
+          ? 'shop-cat-btn min-h-[40px] px-space-4 py-space-1 rounded-pill bg-primary text-on-primary font-label text-label-md cursor-pointer'
+          : 'shop-cat-btn min-h-[40px] px-space-4 py-space-1 rounded-pill bg-background text-primary-dark hover:bg-surface-tint font-label text-label-md cursor-pointer';
+      });
+      renderShopFrame();
+    });
+
+    document.getElementById('shopBuyQty').addEventListener('input', updateShopBuyModalTotal);
+    document.getElementById('closeShopBuyModal').addEventListener('click', () => {
+      document.getElementById('shopBuyModal').hidden = true;
+      uiState.pendingBuyProductId = null;
+    });
+
+    document.getElementById('shopBuyForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('shopBuyError');
+      const fullname = document.getElementById('shopBuyName').value.trim();
+      const phone = document.getElementById('shopBuyPhone').value.trim();
+      const address = document.getElementById('shopBuyAddress').value.trim();
+      const quantity = document.getElementById('shopBuyQty').value;
+
+      if (!fullname || !/^0\d{9,10}$/.test(phone.replace(/\s+/g, '')) || address.length < 6) {
+        errEl.hidden = false;
+        errEl.textContent = 'Vui lòng nhập đầy đủ Họ tên, SĐT hợp lệ (10–11 số) và Địa chỉ giao hàng.';
+        return;
+      }
+
+      const res = GreenwearStore.createShopOrder({
+        productId: uiState.pendingBuyProductId,
+        quantity,
+        fullname,
+        phone,
+        address
+      });
+
+      if (!res.ok) {
+        errEl.hidden = false;
+        errEl.textContent = res.message;
+        return;
+      }
+
+      errEl.hidden = true;
+      document.getElementById('shopBuyModal').hidden = true;
+      uiState.pendingBuyProductId = null;
+      showToast(`Đặt mua thành công! Mã đơn ${res.order.id} (${formatVnd(res.order.totalPrice)} COD).`);
+    });
+
     // Staff login & logout
     document.getElementById('staffLoginForm').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -837,6 +986,7 @@
       updateCommunityKgDisplay();
       renderOrdersFrame();
       renderPointsFrame();
+      renderShopFrame();
       renderStaffFrame();
     };
 

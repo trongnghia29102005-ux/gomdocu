@@ -6,7 +6,7 @@
 (function (global) {
   'use strict';
 
-  const STORAGE_KEY = 'greenwear_app_state_v2';
+  const STORAGE_KEY = 'greenwear_app_state_v3';
 
   const FALLBACK_CONFIG = {
     brandName: 'GREENWEAR',
@@ -57,6 +57,12 @@
         title: 'Quyên góp cộng đồng',
         description:
           'Quần áo người lớn, đồ trẻ em, áo khoác còn mặc tốt được giặt sạch, phân loại kỹ và gửi đến các mái ấm, trung tâm bảo trợ xã hội và điểm thiện nguyện tại TP.HCM & các tỉnh lân cận.'
+      },
+      {
+        id: 'upcycle-shop',
+        title: 'May đồ tái chế đơn giản',
+        description:
+          'Một phần vải cotton, denim còn bền đẹp được tái chế thành túi tote, túi dây rút, lót ly, dây buộc tóc và bán với giá thân thiện tại mục Đồ tái chế để duy trì hoạt động thu gom miễn phí.'
       }
     ],
     steps: [
@@ -227,6 +233,69 @@
     ]
   };
 
+  const FALLBACK_PRODUCTS = [
+    {
+      id: 'SP-01',
+      name: 'Túi tote vải tái chế trơn',
+      category: 'Túi vải',
+      price: 49000,
+      material: 'Vải cotton & denim tái chế',
+      description: 'Túi vải đơn giản, bền nhẹ, phù hợp đi học, đi làm hoặc đi chợ hằng ngày.',
+      icon: 'shopping_bag',
+      stock: 28
+    },
+    {
+      id: 'SP-02',
+      name: 'Túi dây rút đựng đồ cá nhân',
+      category: 'Túi vải',
+      price: 35000,
+      material: 'Vải sơ mi & cotton tái chế',
+      description: 'Túi rút nhỏ gọn đựng đồ thể thao, mỹ phẩm hoặc vật dụng mang theo mỗi ngày.',
+      icon: 'backpack',
+      stock: 35
+    },
+    {
+      id: 'SP-03',
+      name: 'Bộ 3 dây buộc tóc Scrunchie',
+      category: 'Phụ kiện',
+      price: 25000,
+      material: 'Vải áo sơ mi mềm tái chế',
+      description: 'Dây buộc tóc êm ái, không làm gãy tóc, màu sắc tối giản dễ phối đồ.',
+      icon: 'styler',
+      stock: 50
+    },
+    {
+      id: 'SP-04',
+      name: 'Bộ 4 miếng lót ly vải chần',
+      category: 'Gia dụng vải',
+      price: 39000,
+      material: 'Vải cotton dày tái chế',
+      description: 'Thấm hút nước tốt, dễ giặt sạch và tái sử dụng lâu dài trên bàn làm việc.',
+      icon: 'local_cafe',
+      stock: 40
+    },
+    {
+      id: 'SP-05',
+      name: 'Túi đựng bình nước vải denim',
+      category: 'Phụ kiện',
+      price: 45000,
+      material: 'Vải quần jean tái chế',
+      description: 'Thiết kế vừa bình 500ml – 750ml, quai xách chắc chắn, phong cách mộc mạc.',
+      icon: 'water_bottle',
+      stock: 22
+    },
+    {
+      id: 'SP-06',
+      name: 'Tạp dề vải tái chế đơn giản',
+      category: 'Gia dụng vải',
+      price: 65000,
+      material: 'Vải kaki & denim tái chế',
+      description: 'Tạp dề nấu ăn hoặc pha chế tối giản, có túi trước tiện dụng, dễ vệ sinh.',
+      icon: 'checkroom',
+      stock: 18
+    }
+  ];
+
   const FALLBACK_STAFF = [
     {
       code: 'NV001',
@@ -268,11 +337,12 @@
     listeners: new Set(),
 
     async init(dataBasePath = '../data') {
-      const [config, items, seedOrders, seedRewards, staffAccounts] = await Promise.all([
+      const [config, items, seedOrders, seedRewards, seedProducts, staffAccounts] = await Promise.all([
         tryFetchJson(`${dataBasePath}/site-config.json`, FALLBACK_CONFIG),
         tryFetchJson(`${dataBasePath}/items.json`, FALLBACK_ITEMS),
         tryFetchJson(`${dataBasePath}/orders.json`, FALLBACK_ORDERS),
         tryFetchJson(`${dataBasePath}/rewards.json`, FALLBACK_REWARDS),
+        tryFetchJson(`${dataBasePath}/products.json`, FALLBACK_PRODUCTS),
         tryFetchJson(`${dataBasePath}/staff.json`, FALLBACK_STAFF)
       ]);
 
@@ -282,12 +352,16 @@
 
       const saved = this._loadFromStorage();
       if (saved && Array.isArray(saved.orders)) {
+        if (!Array.isArray(saved.products)) saved.products = seedProducts;
+        if (!Array.isArray(saved.shopOrders)) saved.shopOrders = [];
         this.state = saved;
       } else {
         const initialPoints = seedOrders.reduce((sum, o) => sum + (o.pointsEarned || 0), 0);
         this.state = {
           orders: seedOrders,
           rewards: seedRewards.rewards,
+          products: seedProducts,
+          shopOrders: [],
           pointsBalance: initialPoints,
           pointsHistory: seedRewards.initialHistory || [],
           currentStaff: null
@@ -426,6 +500,35 @@
       this._saveToStorage();
       this._notify();
       return { ok: true, reward, code };
+    },
+
+    createShopOrder(payload) {
+      const product = this.state.products.find((p) => p.id === payload.productId);
+      const qty = Math.max(1, parseInt(payload.quantity || '1', 10));
+      if (!product) return { ok: false, message: 'Không tìm thấy sản phẩm.' };
+      if (product.stock < qty) {
+        return { ok: false, message: `Sản phẩm chỉ còn ${product.stock} chiếc.` };
+      }
+
+      product.stock -= qty;
+      const orderCode = 'GW-SHOP-' + Math.floor(100000 + Math.random() * 900000);
+      const shopOrder = {
+        id: orderCode,
+        productId: product.id,
+        productName: product.name,
+        quantity: qty,
+        unitPrice: product.price,
+        totalPrice: product.price * qty,
+        fullname: payload.fullname.trim(),
+        phone: payload.phone.trim(),
+        address: payload.address.trim(),
+        date: formatNow(),
+        status: 'Đã đặt mua (COD)'
+      };
+      this.state.shopOrders.unshift(shopOrder);
+      this._saveToStorage();
+      this._notify();
+      return { ok: true, order: shopOrder };
     },
 
     loginStaff(identifier, password) {

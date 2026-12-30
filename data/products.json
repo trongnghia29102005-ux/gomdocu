@@ -1,0 +1,62 @@
+[
+  {
+    "id": "SP-01",
+    "name": "Túi tote vải tái chế trơn",
+    "category": "Túi vải",
+    "price": 49000,
+    "material": "Vải cotton & denim tái chế",
+    "description": "Túi vải đơn giản, bền nhẹ, phù hợp đi học, đi làm hoặc đi chợ hằng ngày.",
+    "icon": "shopping_bag",
+    "stock": 28
+  },
+  {
+    "id": "SP-02",
+    "name": "Túi dây rút đựng đồ cá nhân",
+    "category": "Túi vải",
+    "price": 35000,
+    "material": "Vải sơ mi & cotton tái chế",
+    "description": "Túi rút nhỏ gọn đựng đồ thể thao, mỹ phẩm hoặc vật dụng mang theo mỗi ngày.",
+    "icon": "backpack",
+    "stock": 35
+  },
+  {
+    "id": "SP-03",
+    "name": "Bộ 3 dây buộc tóc Scrunchie",
+    "category": "Phụ kiện",
+    "price": 25000,
+    "material": "Vải áo sơ mi mềm tái chế",
+    "description": "Dây buộc tóc êm ái, không làm gãy tóc, màu sắc tối giản dễ phối đồ.",
+    "icon": "styler",
+    "stock": 50
+  },
+  {
+    "id": "SP-04",
+    "name": "Bộ 4 miếng lót ly vải chần",
+    "category": "Gia dụng vải",
+    "price": 39000,
+    "material": "Vải cotton dày tái chế",
+    "description": "Thấm hút nước tốt, dễ giặt sạch và tái sử dụng lâu dài trên bàn làm việc.",
+    "icon": "local_cafe",
+    "stock": 40
+  },
+  {
+    "id": "SP-05",
+    "name": "Túi đựng bình nước vải denim",
+    "category": "Phụ kiện",
+    "price": 45000,
+    "material": "Vải quần jean tái chế",
+    "description": "Thiết kế vừa bình 500ml – 750ml, quai xách chắc chắn, phong cách mộc mạc.",
+    "icon": "water_bottle",
+    "stock": 22
+  },
+  {
+    "id": "SP-06",
+    "name": "Tạp dề vải tái chế đơn giản",
+    "category": "Gia dụng vải",
+    "price": 65000,
+    "material": "Vải kaki & denim tái chế",
+    "description": "Tạp dề nấu ăn hoặc pha chế tối giản, có túi trước tiện dụng, dễ vệ sinh.",
+    "icon": "checkroom",
+    "stock": 18
+  }
+]

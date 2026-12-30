@@ -36,6 +36,9 @@
         <button type="button" role="tab" data-nav-target="diem-xanh" class="nav-tab font-label text-label-md text-on-primary-dark hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm px-space-2 py-space-2 transition-colors duration-state-change cursor-pointer">
           Điểm xanh
         </button>
+        <button type="button" role="tab" data-nav-target="cua-hang" class="nav-tab font-label text-label-md text-on-primary-dark hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm px-space-2 py-space-2 transition-colors duration-state-change cursor-pointer">
+          Đồ tái chế
+        </button>
       </nav>
 
       <!-- Desktop CTA + Mobile Points Pill -->
@@ -452,6 +455,40 @@
     </section>
 
     <!-- ================================================================== -->
+    <!-- FRAME 5 / TAG: BÁN ĐỒ TÁI CHẾ (#cua-hang)                           -->
+    <!-- ================================================================== -->
+    <section id="frame-cua-hang" data-frame="cua-hang" role="tabpanel" hidden class="max-w-[1200px] mx-auto px-space-4 md:px-space-6 py-space-8 md:py-space-12 flex flex-col gap-space-8">
+      <div class="flex flex-wrap items-center justify-between gap-space-4">
+        <div>
+          <span class="inline-flex items-center gap-space-2 px-space-4 py-space-1 rounded-pill bg-accent text-on-accent font-label text-label-md mb-space-3">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+            Đồ tái chế đơn giản từ quần áo cũ
+          </span>
+          <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary-dark">Cửa hàng đồ tái chế GREENWEAR</h1>
+          <p class="text-body-md text-text-muted max-w-2xl mt-space-1">Các vật dụng đơn giản, bền đẹp được may tái chế từ quần áo cũ. Doanh thu dùng để duy trì dịch vụ thu gom miễn phí tại TP.HCM.</p>
+        </div>
+        <span class="px-space-4 py-space-2 rounded-pill bg-success-bg text-on-success-bg font-label text-label-md">Thanh toán khi nhận hàng (COD)</span>
+      </div>
+
+      <!-- Bộ lọc danh mục đồ tái chế -->
+      <div id="shopCategoryFilters" class="flex flex-wrap gap-space-2 bg-surface rounded-card border border-border-subtle p-space-4">
+        <button type="button" data-shop-cat="all" class="shop-cat-btn min-h-[40px] px-space-4 py-space-1 rounded-pill bg-primary text-on-primary font-label text-label-md cursor-pointer">Tất cả</button>
+        <button type="button" data-shop-cat="Túi vải" class="shop-cat-btn min-h-[40px] px-space-4 py-space-1 rounded-pill bg-background text-primary-dark hover:bg-surface-tint font-label text-label-md cursor-pointer">Túi vải</button>
+        <button type="button" data-shop-cat="Phụ kiện" class="shop-cat-btn min-h-[40px] px-space-4 py-space-1 rounded-pill bg-background text-primary-dark hover:bg-surface-tint font-label text-label-md cursor-pointer">Phụ kiện</button>
+        <button type="button" data-shop-cat="Gia dụng vải" class="shop-cat-btn min-h-[40px] px-space-4 py-space-1 rounded-pill bg-background text-primary-dark hover:bg-surface-tint font-label text-label-md cursor-pointer">Gia dụng vải</button>
+      </div>
+
+      <!-- Danh sách sản phẩm tái chế -->
+      <div id="shopProductsGrid" class="grid grid-cols-1 md:grid-cols-12 gap-space-6"></div>
+
+      <!-- Đơn mua gần đây -->
+      <div id="shopOrdersSection" hidden class="bg-surface rounded-card border border-border-subtle p-space-6 shadow-[0_4px_16px_rgba(15,61,110,0.06)] flex flex-col gap-space-4">
+        <h2 class="font-headline text-headline-sm text-primary-dark">Đơn mua đồ tái chế của bạn</h2>
+        <div id="shopOrdersList" class="flex flex-col gap-space-3"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
     <!-- FRAME 5 / TAG: CỔNG NHÂN VIÊN THU GOM (#nhan-vien)                  -->
     <!-- ================================================================== -->
     <section id="frame-nhan-vien" data-frame="nhan-vien" role="tabpanel" hidden class="max-w-[1200px] mx-auto px-space-4 md:px-space-6 py-space-8 md:py-space-12 flex flex-col gap-space-8">
@@ -531,6 +568,7 @@
         <span class="font-label text-label-md">Điều hướng</span>
         <button type="button" data-nav-target="dat-lich" class="text-caption text-surface-tint hover:text-accent cursor-pointer">Đặt lịch miễn phí</button>
         <button type="button" data-nav-target="don-cua-toi" class="text-caption text-surface-tint hover:text-accent cursor-pointer">Đơn của tôi &amp; Điểm xanh</button>
+        <button type="button" data-nav-target="cua-hang" class="text-caption text-surface-tint hover:text-accent cursor-pointer">Cửa hàng đồ tái chế</button>
         <button type="button" data-nav-target="nhan-vien" class="text-caption text-accent hover:underline cursor-pointer pt-space-1">Cổng Nhân viên (Nội bộ)</button>
         <a href="../mockup/index.html" class="text-caption text-surface-tint hover:text-accent">Xem Mockup &amp; Frame Board</a>
         <button type="button" id="resetDemoDataBtn" class="text-caption text-surface-tint/70 hover:text-accent cursor-pointer">Khôi phục dữ liệu mẫu</button>
@@ -538,20 +576,24 @@
     </div>
   </footer>
 
-  <!-- ==================== MOBILE BOTTOM NAV (3 MỤC CHO KHÁCH) ==================== -->
+  <!-- ==================== MOBILE BOTTOM NAV (4 MỤC CHO KHÁCH) ==================== -->
   <nav id="mobileBottomNav" aria-label="Điều hướng chính trên di động" class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-surface border-t border-border-subtle px-space-2 py-space-2 shadow-[0_-4px_12px_rgba(15,61,110,0.08)]">
-    <div class="grid grid-cols-3 gap-space-1">
-      <button type="button" data-nav-target="dat-lich" class="mobile-nav-btn flex flex-col items-center justify-center min-h-[48px] rounded-card text-text-muted hover:bg-surface-tint font-label text-label-md cursor-pointer">
-        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calendar_add_on</span>
+    <div class="grid grid-cols-4 gap-space-1">
+      <button type="button" data-nav-target="dat-lich" class="mobile-nav-btn flex flex-col items-center justify-center min-h-[48px] rounded-card text-text-muted hover:bg-surface-tint font-label text-caption cursor-pointer">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_add_on</span>
         <span>Đặt lịch</span>
       </button>
-      <button type="button" data-nav-target="don-cua-toi" class="mobile-nav-btn flex flex-col items-center justify-center min-h-[48px] rounded-card text-text-muted hover:bg-surface-tint font-label text-label-md cursor-pointer">
-        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">inventory_2</span>
-        <span>Đơn của tôi</span>
+      <button type="button" data-nav-target="cua-hang" class="mobile-nav-btn flex flex-col items-center justify-center min-h-[48px] rounded-card text-text-muted hover:bg-surface-tint font-label text-caption cursor-pointer">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+        <span>Tái chế</span>
       </button>
-      <button type="button" data-nav-target="diem-xanh" class="mobile-nav-btn flex flex-col items-center justify-center min-h-[48px] rounded-card text-text-muted hover:bg-surface-tint font-label text-label-md cursor-pointer">
-        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">eco</span>
-        <span>Điểm xanh</span>
+      <button type="button" data-nav-target="don-cua-toi" class="mobile-nav-btn flex flex-col items-center justify-center min-h-[48px] rounded-card text-text-muted hover:bg-surface-tint font-label text-caption cursor-pointer">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+        <span>Đơn</span>
+      </button>
+      <button type="button" data-nav-target="diem-xanh" class="mobile-nav-btn flex flex-col items-center justify-center min-h-[48px] rounded-card text-text-muted hover:bg-surface-tint font-label text-caption cursor-pointer">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">eco</span>
+        <span>Điểm</span>
       </button>
     </div>
   </nav>
@@ -585,6 +627,47 @@
           Xác nhận đổi quà
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL ĐẶT MUA ĐỒ TÁI CHẾ ==================== -->
+  <div id="shopBuyModal" hidden role="dialog" aria-modal="true" aria-labelledby="shopBuyModalTitle" class="fixed inset-0 z-50 bg-primary-dark/50 flex items-center justify-center p-space-4">
+    <div class="bg-surface rounded-card border border-border-subtle p-space-6 max-w-md w-full shadow-[0_12px_32px_rgba(15,61,110,0.2)] flex flex-col gap-space-4">
+      <div class="flex items-start justify-between gap-space-2">
+        <div>
+          <h2 id="shopBuyModalTitle" class="font-headline text-headline-sm text-primary-dark">Đặt mua đồ tái chế</h2>
+          <p id="shopBuyProductName" class="text-caption text-text-muted mt-1"></p>
+        </div>
+        <span id="shopBuyTotalDisplay" class="px-space-3 py-space-1 rounded-pill bg-accent text-on-accent font-label text-label-md tabular-nums">49.000đ</span>
+      </div>
+
+      <form id="shopBuyForm" class="flex flex-col gap-space-3" novalidate>
+        <label class="flex flex-col gap-space-1">
+          <span class="font-label text-label-md text-primary-dark">Số lượng *</span>
+          <input type="number" id="shopBuyQty" min="1" value="1" class="w-full min-h-[44px] px-space-3 py-space-2 rounded-input border border-border-input text-text-main tabular-nums">
+        </label>
+        <label class="flex flex-col gap-space-1">
+          <span class="font-label text-label-md text-primary-dark">Họ và tên *</span>
+          <input type="text" id="shopBuyName" placeholder="Nhập họ tên người nhận" class="w-full min-h-[44px] px-space-3 py-space-2 rounded-input border border-border-input text-text-main">
+        </label>
+        <label class="flex flex-col gap-space-1">
+          <span class="font-label text-label-md text-primary-dark">Số điện thoại *</span>
+          <input type="tel" id="shopBuyPhone" inputmode="numeric" placeholder="Ví dụ: 0908123456" class="w-full min-h-[44px] px-space-3 py-space-2 rounded-input border border-border-input text-text-main">
+        </label>
+        <label class="flex flex-col gap-space-1">
+          <span class="font-label text-label-md text-primary-dark">Địa chỉ giao hàng (TP.HCM) *</span>
+          <input type="text" id="shopBuyAddress" placeholder="Số nhà, đường, phường, quận" class="w-full min-h-[44px] px-space-3 py-space-2 rounded-input border border-border-input text-text-main">
+        </label>
+        <div id="shopBuyError" hidden class="p-space-3 rounded-input bg-error-bg text-on-error-bg text-caption font-semibold"></div>
+        <div class="flex items-center justify-end gap-space-3 pt-space-2">
+          <button type="button" id="closeShopBuyModal" class="min-h-[44px] px-space-4 py-space-2 rounded-pill bg-surface border border-border-input text-primary-dark font-label text-label-md cursor-pointer">
+            Hủy
+          </button>
+          <button type="submit" class="min-h-[44px] px-space-6 py-space-2 rounded-pill bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer">
+            Xác nhận đặt mua
+          </button>
+        </div>
+      </form>
     </div>
   </div>
 
