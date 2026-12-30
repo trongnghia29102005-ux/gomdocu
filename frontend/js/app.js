@@ -82,8 +82,8 @@
 
     // Update document title
     const titles = {
-      'gioi-thieu': 'GREENWEAR — Thu gom đồ cũ miễn phí tận nơi tại TP.HCM',
-      'dat-lich': 'Đặt lịch thu gom miễn phí — GREENWEAR',
+      'gioi-thieu': 'GREENWEAR — Thu gom quần áo cũ miễn phí tận nơi tại TP.HCM',
+      'dat-lich': 'Đặt lịch thu gom quần áo miễn phí — GREENWEAR',
       'don-cua-toi': 'Đơn của tôi — GREENWEAR',
       'diem-xanh': 'Điểm xanh & Đổi quà — GREENWEAR',
       'nhan-vien': 'Cổng Nhân viên Thu gom — GREENWEAR'
@@ -190,7 +190,7 @@
     const tons = (totalKg / 1000).toFixed(2);
     const el = document.getElementById('communityTotalKg');
     if (el) {
-      el.textContent = `${totalKg.toLocaleString('vi-VN')} kg (${tons} tấn đồ cũ)`;
+      el.textContent = `${totalKg.toLocaleString('vi-VN')} kg (${tons} tấn quần áo cũ)`;
     }
   }
 
@@ -303,7 +303,7 @@
         return;
       }
       if (uiState.selectedItems.size === 0) {
-        showBookingFeedback('Vui lòng chọn ít nhất 1 loại đồ cần thu gom.', true);
+        showBookingFeedback('Vui lòng chọn ít nhất 1 loại quần áo cần thu gom.', true);
         return;
       }
       const weight = Number(document.getElementById('inputWeight').value);
@@ -391,7 +391,7 @@
     } else {
       step1.hidden = true;
       step2.hidden = false;
-      label.textContent = 'Bước 2 / 2: Chọn đồ & đặt lịch';
+      label.textContent = 'Bước 2 / 2: Chọn quần áo & đặt lịch';
       bar.style.width = '100%';
     }
   }
@@ -497,7 +497,7 @@
               <p class="text-body-md text-text-muted">
                 ${isCompleted ? `Hoàn tất lúc: <strong class="text-text-main">${order.completedAt || order.date}</strong>` : `Lịch hẹn: <strong class="text-text-main">${order.date} • ${order.timeslot}</strong>`}
               </p>
-              <p class="text-body-md text-text-muted">Loại đồ: <strong class="text-text-main">${order.items.join(', ')}</strong> (${order.purpose})</p>
+              <p class="text-body-md text-text-muted">Loại quần áo: <strong class="text-text-main">${order.items.join(', ')}</strong> (${order.purpose})</p>
               <p class="text-caption text-text-muted">Địa chỉ: ${order.address}</p>
             </div>
             ${footerHtml}

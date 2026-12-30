@@ -6,15 +6,15 @@
 (function (global) {
   'use strict';
 
-  const STORAGE_KEY = 'greenwear_app_state_v1';
+  const STORAGE_KEY = 'greenwear_app_state_v2';
 
   const FALLBACK_CONFIG = {
     brandName: 'GREENWEAR',
-    tagline: 'Thu gom đồ cũ miễn phí tận nơi tại TP.HCM',
+    tagline: 'Thu gom quần áo cũ miễn phí tận nơi tại TP.HCM',
     heroBadge: 'Thu gom tận nơi • Miễn phí 100% tại TP.HCM',
-    heroTitle: 'Gửi gắm đồ cũ miễn phí — Chia sẻ và tái chế cùng GREENWEAR',
+    heroTitle: 'Gửi gắm quần áo cũ miễn phí — Chia sẻ và tái chế cùng GREENWEAR',
     heroDescription:
-      'Đặt lịch thu gom quần áo, đồ gia dụng và nội thất cũ tận nhà hoàn toàn miễn phí trong dưới 2 phút. Mỗi ký đồ đóng góp được quy đổi 10 Điểm xanh để đổi quà thiết thực.',
+      'Đặt lịch thu gom quần áo cũ tận nhà hoàn toàn miễn phí trong dưới 2 phút. Mỗi ký quần áo đóng góp được quy đổi 10 Điểm xanh để đổi quà thiết thực.',
     hotline: '1900 6868',
     phoneDisplay: '028 3899 6868',
     email: 'hotro@greenwear.vn',
@@ -42,38 +42,34 @@
       'Váy/Đầm',
       'Áo khoác',
       'Đồ trẻ em',
-      'Giày/Túi',
-      'Đồ gia dụng',
-      'Sofa',
-      'Nệm',
-      'Giường, tủ',
-      'Bàn ghế'
+      'Đồ công sở',
+      'Đồ thể thao'
     ],
-    acceptedCondition: 'Đồ sạch sẽ, khô ráo, đã phân loại và đóng gọn trong túi hoặc thùng.',
+    acceptedCondition: 'Quần áo sạch sẽ, khô ráo, đã phân loại và đóng gọn trong túi hoặc thùng.',
     rejectedItems: [
-      'Rác thải sinh hoạt, thực phẩm thừa, hóa chất độc hại hoặc vật sắc nhọn nguy hiểm.',
-      'Đồ ẩm mốc nặng, hư hỏng hoàn toàn không thể tái chế hoặc vệ sinh lại.',
-      'Đồ lót đã qua sử dụng, vật liệu xây dựng, xà bần hoặc thiết bị điện tử cháy nổ.'
+      'Đồ gia dụng, đồ nội thất (sofa, nệm, bàn ghế, tủ...), giày dép, túi xách hoặc đồ điện tử.',
+      'Quần áo ẩm mốc nặng, rách nát hoàn toàn hoặc dính hóa chất/dầu nhớt không thể vệ sinh hay tái chế.',
+      'Đồ lót, tất/vớ đã qua sử dụng hoặc rác thải sinh hoạt.'
     ],
     destinations: [
       {
         id: 'donate',
         title: 'Quyên góp cộng đồng',
         description:
-          'Quần áo, đồ trẻ em, đồ gia dụng còn dùng tốt được giặt sạch, phân loại kỹ và gửi đến các mái ấm, trung tâm bảo trợ xã hội và điểm thiện nguyện tại TP.HCM & các tỉnh lân cận.'
+          'Quần áo người lớn, đồ trẻ em, áo khoác còn mặc tốt được giặt sạch, phân loại kỹ và gửi đến các mái ấm, trung tâm bảo trợ xã hội và điểm thiện nguyện tại TP.HCM & các tỉnh lân cận.'
       },
       {
         id: 'recycle',
-        title: 'Tái chế sợi & vật liệu',
+        title: 'Tái chế sợi vải',
         description:
-          'Vải cũ, nệm, gỗ không còn sử dụng được chuyển về mạng lưới đối tác tái chế sợi và vật liệu xanh của GREENWEAR để giảm rác thải ra môi trường.'
+          'Quần áo cũ không còn mặc được sẽ được chuyển về mạng lưới đối tác tái chế sợi vải xanh của GREENWEAR để giảm rác thải dệt may ra môi trường.'
       }
     ],
     steps: [
       {
         step: 1,
         title: 'Đặt lịch miễn phí',
-        description: 'Điền địa chỉ, chọn ngày giờ và các loại đồ muốn gửi trong dưới 2 phút.'
+        description: 'Điền địa chỉ, chọn ngày giờ và các loại quần áo muốn gửi trong dưới 2 phút.'
       },
       {
         step: 2,
@@ -83,24 +79,24 @@
       {
         step: 3,
         title: 'Đến lấy & cân tại chỗ',
-        description: 'Nhân viên GREENWEAR đến đúng hẹn, kiểm tra và cân số kg thực tế minh bạch.'
+        description: 'Nhân viên GREENWEAR đến đúng hẹn, kiểm tra và cân số kg quần áo thực tế minh bạch.'
       },
       {
         step: 4,
         title: 'Tích Điểm xanh',
-        description: 'Nhận ngay 10 Điểm xanh cho mỗi kg đồ để đổi quà thân thiện môi trường.'
+        description: 'Nhận ngay 10 Điểm xanh cho mỗi kg quần áo để đổi quà thân thiện môi trường.'
       }
     ],
     faqs: [
       {
-        question: 'Dịch vụ thu gom của GREENWEAR có thật sự miễn phí không?',
+        question: 'Dịch vụ thu gom quần áo cũ của GREENWEAR có thật sự miễn phí không?',
         answer:
-          'Hoàn toàn miễn phí 100%, không thu phí vận chuyển hay bốc xếp khi đơn đạt khối lượng tối thiểu từ 3 kg trở lên tại khu vực TP.HCM.'
+          'Hoàn toàn miễn phí 100%, không thu phí vận chuyển hay bốc xếp khi đơn đạt khối lượng tối thiểu từ 3 kg quần áo trở lên tại khu vực TP.HCM.'
       },
       {
         question: 'Điểm xanh được tính và đổi quà như thế nào?',
         answer:
-          'Mỗi 1 kg đồ thu gom thành công tương ứng 10 Điểm xanh. Sau khi nhân viên cân thực tế và xác nhận hoàn tất, điểm sẽ được cộng tự động để bạn đổi quà trực tiếp tại mục "Điểm xanh".'
+          'Mỗi 1 kg quần áo thu gom thành công tương ứng 10 Điểm xanh. Sau khi nhân viên cân thực tế và xác nhận hoàn tất, điểm sẽ được cộng tự động để bạn đổi quà trực tiếp tại mục "Điểm xanh".'
       },
       {
         question: 'Tôi có thể hủy hoặc đổi lịch hẹn sau khi đặt không?',
@@ -108,9 +104,9 @@
           'Bạn có thể hủy đơn bất cứ lúc nào khi đơn đang ở trạng thái "Chờ xác nhận" trong mục "Đơn của tôi", sau đó đặt lại lịch mới phù hợp hơn.'
       },
       {
-        question: 'GREENWEAR có thu gom đồ nội thất lớn như sofa, nệm, tủ không?',
+        question: 'GREENWEAR có nhận đồ gia dụng, nội thất hay giày dép không?',
         answer:
-          'Có. Bạn chỉ cần chọn loại đồ tương ứng và đính kèm ảnh hoặc ghi chú kích thước khi đặt lịch để đội ngũ GREENWEAR điều phối xe phù hợp.'
+          'Hiện tại GREENWEAR chỉ chuyên thu gom quần áo cũ (áo, quần, váy/đầm, áo khoác, đồ trẻ em, đồ công sở, đồ thể thao) để tối ưu quy trình giặt sạch, quyên góp và tái chế sợi vải.'
       }
     ]
   };
@@ -139,7 +135,7 @@
       address: '210 Phan Xích Long, Phường 7, Quận Phú Nhuận, TP.HCM',
       date: '2026-12-30',
       timeslot: '13:30 - 17:00',
-      items: ['Đồ gia dụng', 'Giày/Túi'],
+      items: ['Áo', 'Áo khoác', 'Đồ thể thao'],
       purpose: 'Tái chế',
       estimatedKg: 10,
       actualKg: null,
@@ -172,9 +168,9 @@
       address: '15 Đường số 12, Phường An Phú, TP. Thủ Đức, TP.HCM',
       date: '2026-12-26',
       timeslot: '18:00 - 20:30',
-      items: ['Nệm', 'Bàn ghế'],
+      items: ['Quần', 'Đồ công sở'],
       purpose: 'Tái chế',
-      estimatedKg: 18,
+      estimatedKg: 6,
       actualKg: null,
       pointsEarned: 0,
       status: 'Đã hủy',
