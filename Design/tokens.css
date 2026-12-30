@@ -1,0 +1,91 @@
+/* GREENWEAR Design System Tokens
+ * Derived 1:1 from Design/Source design/stitch_thi_t_k_ui_ux_d_ch_v_d_n_n_i_th_t_tphcm/v_t_c_24_7_tphcm_design_system.md
+ */
+:root {
+  /* Brand & Semantic Colors */
+  --gw-primary: #1F5FA8;
+  --gw-on-primary: #FFFFFF;
+  --gw-primary-hover: #004787;
+  --gw-primary-dark: #0F3D6E;
+  --gw-on-primary-dark: #FFFFFF;
+
+  --gw-background: #F5EFE3;
+  --gw-on-background: #1F2933;
+  --gw-surface: #FFFFFF;
+  --gw-on-surface: #1F2933;
+  --gw-surface-tint: #EBF1FF;
+  --gw-on-surface-tint: #0F3D6E;
+
+  --gw-accent: #D9C3A0;
+  --gw-on-accent: #0F3D6E;
+
+  --gw-text-main: #1F2933;
+  --gw-text-muted: #52606D;
+  --gw-border-input: #7A7264;
+  --gw-border-subtle: #E8E2D6;
+
+  --gw-error: #B42318;
+  --gw-on-error: #FFFFFF;
+  --gw-error-bg: #FFEDEA;
+  --gw-on-error-bg: #B42318;
+
+  --gw-success: #1E6B45;
+  --gw-on-success: #FFFFFF;
+  --gw-success-bg: #E6F4EC;
+  --gw-on-success-bg: #1E6B45;
+
+  --gw-disabled-bg: #E8E2D6;
+  --gw-on-disabled: #52606D;
+
+  /* Typography */
+  --gw-font-family: "Montserrat", sans-serif;
+
+  /* Radii */
+  --gw-radius-sm: 4px;
+  --gw-radius-input: 8px;
+  --gw-radius-card: 15px;
+  --gw-radius-pill: 999px;
+
+  /* Spacing */
+  --gw-space-1: 4px;
+  --gw-space-2: 8px;
+  --gw-space-3: 12px;
+  --gw-space-4: 16px;
+  --gw-space-6: 24px;
+  --gw-space-8: 32px;
+  --gw-space-12: 48px;
+  --gw-space-16: 64px;
+
+  /* Elevation */
+  --gw-shadow-card: 0 4px 16px rgba(15, 61, 110, 0.06);
+  --gw-shadow-elevated: 0 8px 24px rgba(15, 61, 110, 0.08);
+  --gw-shadow-modal: 0 12px 32px rgba(15, 61, 110, 0.2);
+
+  /* Motion */
+  --gw-duration-state: 200ms;
+  --gw-duration-enter: 300ms;
+  --gw-duration-exit: 200ms;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

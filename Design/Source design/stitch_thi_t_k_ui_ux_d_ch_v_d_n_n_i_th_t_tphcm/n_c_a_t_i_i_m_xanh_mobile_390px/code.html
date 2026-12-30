@@ -1,0 +1,190 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đơn của tôi &amp; Điểm xanh — Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F5FA8',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#004787',
+        'primary-dark': '#0F3D6E',
+        'on-primary-dark': '#FFFFFF',
+        'background': '#F5EFE3',
+        'on-background': '#1F2933',
+        'surface': '#FFFFFF',
+        'on-surface': '#1F2933',
+        'surface-tint': '#EBF1FF',
+        'on-surface-tint': '#0F3D6E',
+        'accent': '#D9C3A0',
+        'on-accent': '#0F3D6E',
+        'text-main': '#1F2933',
+        'text-muted': '#52606D',
+        'border-input': '#7A7264',
+        'border-subtle': '#E8E2D6',
+        'error': '#B42318',
+        'on-error': '#FFFFFF',
+        'error-bg': '#FFEDEA',
+        'on-error-bg': '#B42318',
+        'success': '#1E6B45',
+        'on-success': '#FFFFFF',
+        'success-bg': '#E6F4EC',
+        'on-success-bg': '#1E6B45',
+        'disabled-bg': '#E8E2D6',
+        'on-disabled': '#52606D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'input': '8px',
+        'card': '15px',
+        'pill': '999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-2': '8px',
+        'space-3': '12px',
+        'space-4': '16px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-12': '48px',
+        'space-16': '64px',
+      },
+      fontFamily: {
+        'headline': ['"Montserrat"', 'sans-serif'],
+        'body': ['"Montserrat"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+        'caption': ['"Montserrat"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '35px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md-mobile': ['22px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm-mobile': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'caption': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '300ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-text-main font-body min-h-[884px] antialiased pb-[88px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Header Mobile -->
+  <header class="sticky top-0 z-40 bg-primary-dark text-on-primary-dark border-b border-primary px-space-4 min-h-[64px] flex items-center justify-between">
+    <span class="font-headline text-headline-sm-mobile text-on-primary-dark">Đơn &amp; Điểm xanh</span>
+    <span class="px-space-3 py-space-1 rounded-pill bg-accent text-on-accent font-label text-label-md tabular-nums">[120] điểm</span>
+  </header>
+
+  <main class="px-space-4 pt-space-6 flex flex-col gap-space-8">
+    <!-- Đơn của tôi -->
+    <section id="don-cua-toi" class="flex flex-col gap-space-4">
+      <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-primary-dark">Đơn của tôi</h1>
+
+      <article class="bg-surface rounded-card border border-border-subtle p-space-4 flex flex-col gap-space-3">
+        <div class="flex items-center justify-between gap-space-2">
+          <span class="font-label text-label-md text-primary-dark tabular-nums">[Mã đơn #01]</span>
+          <span class="px-space-3 py-space-1 rounded-pill bg-accent text-on-accent font-label text-label-md">Chờ xác nhận</span>
+        </div>
+        <p class="text-body-md text-text-muted">[Ngày hẹn] • [Khung giờ]</p>
+        <p class="text-caption text-text-muted">Áo, Quần, Đồ trẻ em • Quyên góp</p>
+        <button type="button" class="w-full min-h-[44px] px-space-4 py-space-2 rounded-pill bg-error-bg border border-error text-error font-label text-label-md">
+          Hủy đơn
+        </button>
+      </article>
+
+      <article class="bg-surface rounded-card border border-border-subtle p-space-4 flex flex-col gap-space-3">
+        <div class="flex items-center justify-between gap-space-2">
+          <span class="font-label text-label-md text-primary-dark tabular-nums">[Mã đơn #03]</span>
+          <span class="px-space-3 py-space-1 rounded-pill bg-success-bg text-on-success-bg font-label text-label-md">Đã thu gom</span>
+        </div>
+        <p class="text-body-md text-text-muted">Hoàn tất: [Ngày hoàn tất]</p>
+        <div class="p-space-3 rounded-input bg-success-bg text-success font-label text-label-md flex items-center justify-between tabular-nums">
+          <span>[12 kg]</span>
+          <span>+[120] Điểm xanh</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Điểm xanh -->
+    <section id="diem-xanh" class="flex flex-col gap-space-4">
+      <div class="bg-accent text-on-accent rounded-card p-space-4 flex items-center justify-between">
+        <div>
+          <h2 class="font-headline text-headline-md-mobile">Điểm xanh</h2>
+          <p class="text-caption">1 kg = 10 điểm</p>
+        </div>
+        <span class="font-headline text-headline-md-mobile tabular-nums">[120] điểm</span>
+      </div>
+
+      <article class="bg-surface rounded-card border border-border-subtle p-space-4 flex items-center justify-between gap-space-3">
+        <div>
+          <h3 class="font-headline text-headline-sm-mobile text-primary-dark">[Túi vải canvas]</h3>
+          <p class="text-caption text-success font-semibold tabular-nums">100 điểm • Đủ điểm</p>
+        </div>
+        <button type="button" class="min-h-[44px] px-space-6 py-space-2 rounded-pill bg-primary text-on-primary font-label text-label-md shrink-0">Đổi</button>
+      </article>
+
+      <article class="bg-surface rounded-card border border-border-subtle p-space-4 flex items-center justify-between gap-space-3">
+        <div>
+          <h3 class="font-headline text-headline-sm-mobile text-primary-dark">[Bình giữ nhiệt]</h3>
+          <p class="text-caption text-error font-semibold tabular-nums">200 điểm • Còn thiếu [80] điểm</p>
+        </div>
+        <button type="button" disabled class="min-h-[44px] px-space-6 py-space-2 rounded-pill bg-disabled-bg text-on-disabled font-label text-label-md shrink-0 cursor-not-allowed">Đổi</button>
+      </article>
+    </section>
+  </main>
+
+  <!-- Thanh điều hướng dưới đáy 3 mục cho khách -->
+  <nav aria-label="Điều hướng chính trên di động" class="fixed bottom-0 inset-x-0 z-50 bg-surface border-t border-border-subtle px-space-2 py-space-2 shadow-[0_-4px_12px_rgba(15,61,110,0.08)]">
+    <div class="grid grid-cols-3 gap-space-1">
+      <a href="../mien-phi-dat-lich-mobile/MienPhiDatLichMobile.html" class="flex flex-col items-center justify-center min-h-[48px] rounded-card text-text-muted hover:bg-surface-tint font-label text-label-md">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calendar_add_on</span>
+        <span>Đặt lịch</span>
+      </a>
+      <a href="#don-cua-toi" class="flex flex-col items-center justify-center min-h-[48px] rounded-card bg-surface-tint text-primary font-label text-label-md">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">inventory_2</span>
+        <span>Đơn của tôi</span>
+      </a>
+      <a href="#diem-xanh" class="flex flex-col items-center justify-center min-h-[48px] rounded-card text-text-muted hover:bg-surface-tint font-label text-label-md">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">eco</span>
+        <span>Điểm xanh</span>
+      </a>
+    </div>
+  </nav>
+
+
+
+</body></html>

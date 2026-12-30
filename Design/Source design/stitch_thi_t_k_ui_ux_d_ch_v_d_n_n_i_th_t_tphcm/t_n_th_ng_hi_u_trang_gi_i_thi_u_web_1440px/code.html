@@ -1,0 +1,354 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[Tên thương hiệu] — Thu gom đồ cũ miễn phí tận nơi tại TP.HCM</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F5FA8',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#004787',
+        'primary-dark': '#0F3D6E',
+        'on-primary-dark': '#FFFFFF',
+        'background': '#F5EFE3',
+        'on-background': '#1F2933',
+        'surface': '#FFFFFF',
+        'on-surface': '#1F2933',
+        'surface-tint': '#EBF1FF',
+        'on-surface-tint': '#0F3D6E',
+        'accent': '#D9C3A0',
+        'on-accent': '#0F3D6E',
+        'text-main': '#1F2933',
+        'text-muted': '#52606D',
+        'border-input': '#7A7264',
+        'border-subtle': '#E8E2D6',
+        'error': '#B42318',
+        'on-error': '#FFFFFF',
+        'error-bg': '#FFEDEA',
+        'on-error-bg': '#B42318',
+        'success': '#1E6B45',
+        'on-success': '#FFFFFF',
+        'success-bg': '#E6F4EC',
+        'on-success-bg': '#1E6B45',
+        'disabled-bg': '#E8E2D6',
+        'on-disabled': '#52606D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'input': '8px',
+        'card': '15px',
+        'pill': '999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-2': '8px',
+        'space-3': '12px',
+        'space-4': '16px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-12': '48px',
+        'space-16': '64px',
+      },
+      fontFamily: {
+        'headline': ['"Montserrat"', 'sans-serif'],
+        'body': ['"Montserrat"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+        'caption': ['"Montserrat"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '35px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md-mobile': ['22px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm-mobile': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'caption': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '300ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-text-main font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Header khách hàng (Menu ngang, không hiển thị màn nhân viên) -->
+  <header class="sticky top-0 z-50 bg-primary-dark text-on-primary-dark border-b border-primary">
+    <div class="max-w-[1200px] mx-auto px-space-6 min-h-[72px] flex items-center justify-between gap-space-6">
+      <a href="#gioi-thieu" class="flex items-center gap-space-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-input px-space-1 py-space-1">
+        <span class="w-10 h-10 rounded-pill bg-accent text-on-accent flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">recycling</span>
+        </span>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-primary-dark">[Tên thương hiệu]</span>
+      </a>
+
+      <nav aria-label="Điều hướng khách hàng" class="hidden md:flex items-center gap-space-6">
+        <a href="#gioi-thieu" class="font-label text-label-md text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm px-space-2 py-space-2">Giới thiệu</a>
+        <a href="../mien-phi-dat-lich-web/MienPhiDatLichWeb.html" class="font-label text-label-md text-on-primary-dark hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm px-space-2 py-space-2 transition-colors duration-state-change">Đặt lịch</a>
+        <a href="../mien-phi-don-va-diem-web/MienPhiDonVaDiemWeb.html" class="font-label text-label-md text-on-primary-dark hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm px-space-2 py-space-2 transition-colors duration-state-change">Đơn của tôi</a>
+        <a href="../mien-phi-don-va-diem-web/MienPhiDonVaDiemWeb.html#diem-xanh" class="font-label text-label-md text-on-primary-dark hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm px-space-2 py-space-2 transition-colors duration-state-change">Điểm xanh</a>
+      </nav>
+
+      <a href="../mien-phi-dat-lich-web/MienPhiDatLichWeb.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-space-2 min-h-[44px] px-space-6 py-space-2 rounded-pill bg-accent text-on-accent hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface focus-visible:ring-offset-2 focus-visible:ring-offset-primary-dark transition-colors duration-state-change whitespace-nowrap shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_available</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Đặt lịch miễn phí</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="gioi-thieu">
+    <!-- Hero nổi bật chữ "Miễn phí" -->
+    <section class="py-space-12">
+      <div class="max-w-[1200px] mx-auto px-space-6 grid grid-cols-1 md:grid-cols-12 gap-space-8 items-center">
+        <div class="md:col-span-6 flex flex-col gap-space-6">
+          <div class="inline-flex items-center gap-space-2 self-start px-space-4 py-space-2 rounded-pill bg-accent text-on-accent">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">volunteer_activism</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Thu gom tận nơi • Miễn phí 100% tại TP.HCM</span>
+          </div>
+
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary-dark text-balance">
+            Gửi gắm đồ cũ miễn phí — Chia sẻ và tái chế cùng TP.HCM
+          </h1>
+
+          <p data-design-text-token="body-md" class="text-body-md text-text-muted text-pretty max-w-prose">
+            Đặt lịch thu gom quần áo, đồ gia dụng và nội thất cũ tận nhà hoàn toàn miễn phí trong dưới 2 phút. Mỗi ký đồ đóng góp được quy đổi 10 Điểm xanh để đổi quà thiết thực.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-space-4">
+            <a href="../mien-phi-dat-lich-web/MienPhiDatLichWeb.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-space-2 min-h-[48px] px-space-6 py-space-3 rounded-pill bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-dark focus-visible:ring-offset-2 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_add_on</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Đặt lịch miễn phí</span>
+            </a>
+
+            <a href="#cach-hoat-dong" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center min-h-[48px] px-space-6 py-space-3 rounded-pill bg-surface border-2 border-primary text-primary hover:bg-surface-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-dark focus-visible:ring-offset-2 transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Xem cách hoạt động</span>
+            </a>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-space-6 pt-space-2 text-caption text-text-muted">
+            <span class="flex items-center gap-space-2">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">check_circle</span>
+              Không thu phí vận chuyển
+            </span>
+            <span class="flex items-center gap-space-2">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">eco</span>
+              1 kg = 10 Điểm xanh đổi quà
+            </span>
+          </div>
+        </div>
+
+        <div class="md:col-span-6">
+          <div class="rounded-card overflow-hidden border border-border-subtle shadow-[0_8px_24px_rgba(15,61,110,0.08)] bg-surface">
+            <img src="images/image_1.png" alt="Tình nguyện viên thu gom đồ cũ miễn phí tận nơi tại TP.HCM" class="w-full h-[400px] object-cover">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cách hoạt động -->
+    <section id="cach-hoat-dong" class="py-space-12 bg-surface border-y border-border-subtle">
+      <div class="max-w-[1200px] mx-auto px-space-6">
+        <div class="mb-space-8">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-dark mb-space-2">Cách hoạt động</h2>
+          <p class="text-body-md text-text-muted">Quy trình đơn giản, không cần thanh toán, minh bạch từ lúc đặt lịch đến khi nhận điểm.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-space-6">
+          <div class="md:col-span-3 bg-background rounded-card border border-border-subtle p-space-6 flex flex-col gap-space-3">
+            <span class="w-11 h-11 rounded-pill bg-accent text-on-accent flex items-center justify-center font-headline text-headline-sm">1</span>
+            <h3 class="font-headline text-headline-sm text-primary-dark">Đặt lịch miễn phí</h3>
+            <p class="text-body-md text-text-muted">Điền địa chỉ, chọn ngày giờ và các loại đồ muốn gửi trong dưới 2 phút.</p>
+          </div>
+          <div class="md:col-span-3 bg-background rounded-card border border-border-subtle p-space-6 flex flex-col gap-space-3">
+            <span class="w-11 h-11 rounded-pill bg-accent text-on-accent flex items-center justify-center font-headline text-headline-sm">2</span>
+            <h3 class="font-headline text-headline-sm text-primary-dark">Xác nhận đơn</h3>
+            <p class="text-body-md text-text-muted">Theo dõi trạng thái đơn trực tiếp tại mục &#34;Đơn của tôi&#34;.</p>
+          </div>
+          <div class="md:col-span-3 bg-background rounded-card border border-border-subtle p-space-6 flex flex-col gap-space-3">
+            <span class="w-11 h-11 rounded-pill bg-accent text-on-accent flex items-center justify-center font-headline text-headline-sm">3</span>
+            <h3 class="font-headline text-headline-sm text-primary-dark">Đến lấy &amp; cân tại chỗ</h3>
+            <p class="text-body-md text-text-muted">Nhân viên đến đúng hẹn, kiểm tra và cân số kg thực tế minh bạch.</p>
+          </div>
+          <div class="md:col-span-3 bg-background rounded-card border border-border-subtle p-space-6 flex flex-col gap-space-3">
+            <span class="w-11 h-11 rounded-pill bg-accent text-on-accent flex items-center justify-center font-headline text-headline-sm">4</span>
+            <h3 class="font-headline text-headline-sm text-primary-dark">Tích Điểm xanh</h3>
+            <p class="text-body-md text-text-muted">Nhận ngay 10 Điểm xanh cho mỗi kg đồ để đổi quà thân thiện môi trường.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Loại đồ nhận và không nhận -->
+    <section class="py-space-12">
+      <div class="max-w-[1200px] mx-auto px-space-6 grid grid-cols-1 md:grid-cols-12 gap-space-8">
+        <div class="md:col-span-7 bg-surface rounded-card border border-border-subtle p-space-8 shadow-[0_4px_16px_rgba(15,61,110,0.06)] flex flex-col gap-space-4">
+          <div class="flex items-center gap-space-3">
+            <span class="w-10 h-10 rounded-pill bg-success-bg text-success flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">check_circle</span>
+            </span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-dark">Loại đồ chúng tôi nhận miễn phí</h2>
+          </div>
+          <p class="text-caption text-text-muted">Khối lượng tối thiểu mỗi lần đặt: [Từ ... kg trở lên]. Điều kiện: [Đồ sạch sẽ, khô ráo, đóng gọn].</p>
+          <div class="flex flex-wrap gap-space-2 pt-space-2">
+            <span class="px-space-4 py-space-2 rounded-pill bg-surface-tint text-on-surface-tint font-label text-label-md">Áo</span>
+            <span class="px-space-4 py-space-2 rounded-pill bg-surface-tint text-on-surface-tint font-label text-label-md">Quần</span>
+            <span class="px-space-4 py-space-2 rounded-pill bg-surface-tint text-on-surface-tint font-label text-label-md">Váy/Đầm</span>
+            <span class="px-space-4 py-space-2 rounded-pill bg-surface-tint text-on-surface-tint font-label text-label-md">Áo khoác</span>
+            <span class="px-space-4 py-space-2 rounded-pill bg-surface-tint text-on-surface-tint font-label text-label-md">Đồ trẻ em</span>
+            <span class="px-space-4 py-space-2 rounded-pill bg-surface-tint text-on-surface-tint font-label text-label-md">Giày/Túi</span>
+            <span class="px-space-4 py-space-2 rounded-pill bg-surface-tint text-on-surface-tint font-label text-label-md">Đồ gia dụng</span>
+            <span class="px-space-4 py-space-2 rounded-pill bg-surface-tint text-on-surface-tint font-label text-label-md">Sofa</span>
+            <span class="px-space-4 py-space-2 rounded-pill bg-surface-tint text-on-surface-tint font-label text-label-md">Nệm</span>
+            <span class="px-space-4 py-space-2 rounded-pill bg-surface-tint text-on-surface-tint font-label text-label-md">Giường, tủ</span>
+            <span class="px-space-4 py-space-2 rounded-pill bg-surface-tint text-on-surface-tint font-label text-label-md">Bàn ghế</span>
+          </div>
+        </div>
+
+        <div class="md:col-span-5 bg-surface rounded-card border border-border-subtle p-space-8 shadow-[0_4px_16px_rgba(15,61,110,0.06)] flex flex-col gap-space-4">
+          <div class="flex items-center gap-space-3">
+            <span class="w-10 h-10 rounded-pill bg-error-bg text-error flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">cancel</span>
+            </span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-dark">Đồ không nhận</h2>
+          </div>
+          <ul class="flex flex-col gap-space-3 text-body-md text-text-muted">
+            <li class="flex items-start gap-space-2">
+              <span class="material-symbols-outlined text-[20px] text-error shrink-0 mt-space-1" aria-hidden="true">close</span>
+              <span>Rác thải sinh hoạt, thực phẩm thừa, hóa chất độc hại hoặc vật sắc nhọn nguy hiểm.</span>
+            </li>
+            <li class="flex items-start gap-space-2">
+              <span class="material-symbols-outlined text-[20px] text-error shrink-0 mt-space-1" aria-hidden="true">close</span>
+              <span>Đồ ẩm mốc nặng, hư hỏng hoàn toàn không thể tái chế hoặc vệ sinh lại.</span>
+            </li>
+            <li class="flex items-start gap-space-2">
+              <span class="material-symbols-outlined text-[20px] text-error shrink-0 mt-space-1" aria-hidden="true">close</span>
+              <span>[Các điều kiện hạn chế khác theo quy định của đơn vị]</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Đồ của bạn đi đâu -->
+    <section class="py-space-12 bg-surface border-y border-border-subtle">
+      <div class="max-w-[1200px] mx-auto px-space-6 grid grid-cols-1 md:grid-cols-12 gap-space-8 items-center">
+        <div class="md:col-span-6">
+          <img src="images/image_2.png" alt="Phân loại đồ cũ để quyên góp và tái chế" class="w-full h-80 object-cover rounded-card border border-border-subtle">
+        </div>
+        <div class="md:col-span-6 flex flex-col gap-space-4">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-dark">Đồ của bạn đi đâu?</h2>
+          <p class="text-body-md text-text-muted">Mỗi món đồ đều được phân loại cẩn thận theo đúng mục đích bạn đã chọn khi đặt lịch:</p>
+          <div class="flex flex-col gap-space-3">
+            <div class="p-space-4 rounded-card bg-background border border-border-subtle">
+              <h3 class="font-headline text-headline-sm text-primary-dark mb-space-1">Quyên góp cộng đồng</h3>
+              <p class="text-body-md text-text-muted">Quần áo, đồ trẻ em, đồ gia dụng còn dùng tốt được giặt sạch và gửi đến [Các điểm thiện nguyện / mái ấm].</p>
+            </div>
+            <div class="p-space-4 rounded-card bg-background border border-border-subtle">
+              <h3 class="font-headline text-headline-sm text-primary-dark mb-space-1">Tái chế sợi &amp; vật liệu</h3>
+              <p class="text-body-md text-text-muted">Vải cũ, nệm, gỗ không còn sử dụng được chuyển về [Đối tác tái chế] để giảm rác thải ra môi trường.</p>
+            </div>
+          </div>
+          <p class="text-caption text-text-muted">Tổng khối lượng đã thu gom cùng cộng đồng: <strong class="text-primary-dark">[... tấn đồ cũ]</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Khu vực phục vụ & Câu hỏi thường gặp -->
+    <section class="py-space-12">
+      <div class="max-w-[1200px] mx-auto px-space-6 grid grid-cols-1 md:grid-cols-12 gap-space-8 items-start">
+        <div class="md:col-span-5 bg-surface rounded-card border border-border-subtle p-space-6 flex flex-col gap-space-4">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-dark">Khu vực phục vụ tại TP.HCM</h2>
+          <p class="text-body-md text-text-muted">Thu gom miễn phí tận nhà tại các quận nội thành và TP. Thủ Đức:</p>
+          <ul class="flex flex-col gap-space-2 text-body-md text-text-main">
+            <li>• Quận 1, 3, 4, 5, 6, 7, 8, 10, 11, 12</li>
+            <li>• Bình Thạnh, Phú Nhuận, Gò Vấp, Tân Bình, Tân Phú, Bình Tân</li>
+            <li>• TP. Thủ Đức và [Các khu vực lân cận]</li>
+          </ul>
+          <a href="../mien-phi-dat-lich-web/MienPhiDatLichWeb.html" class="mt-space-2 inline-flex items-center justify-center min-h-[44px] px-space-6 py-space-2 rounded-pill bg-primary text-on-primary font-label text-label-lg self-start">
+            Đặt lịch miễn phí ngay
+          </a>
+        </div>
+
+        <div class="md:col-span-7 flex flex-col gap-space-4">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-dark">Câu hỏi thường gặp</h2>
+          <div class="flex flex-col gap-space-3">
+            <details open class="group bg-surface rounded-card border border-border-subtle overflow-hidden">
+              <summary class="flex items-center justify-between gap-space-4 min-h-[52px] px-space-6 py-space-3 cursor-pointer list-none">
+                <span class="font-headline text-headline-sm text-primary-dark">Dịch vụ thu gom có thật sự miễn phí không?</span>
+                <span class="material-symbols-outlined text-[24px] text-primary transition-transform group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-space-6 pb-space-4 pt-space-2 border-t border-border-subtle">
+                <p class="text-body-md text-text-muted">Hoàn toàn miễn phí 100%, không thu phí vận chuyển hay bốc xếp khi đơn đạt khối lượng tối thiểu [Từ ... kg].</p>
+              </div>
+            </details>
+
+            <details class="group bg-surface rounded-card border border-border-subtle overflow-hidden">
+              <summary class="flex items-center justify-between gap-space-4 min-h-[52px] px-space-6 py-space-3 cursor-pointer list-none">
+                <span class="font-headline text-headline-sm text-primary-dark">Điểm xanh được tính và đổi quà như thế nào?</span>
+                <span class="material-symbols-outlined text-[24px] text-primary transition-transform group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-space-6 pb-space-4 pt-space-2 border-t border-border-subtle">
+                <p class="text-body-md text-text-muted">Mỗi 1 kg đồ thu gom thành công tương ứng 10 Điểm xanh. Bạn có thể xem điểm và đổi quà trực tiếp tại mục &#34;Điểm xanh&#34;.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-primary-dark text-on-primary-dark py-space-12">
+    <div class="max-w-[1200px] mx-auto px-space-6 grid grid-cols-1 md:grid-cols-12 gap-space-8">
+      <div class="md:col-span-5 flex flex-col gap-space-2">
+        <span class="font-headline text-headline-sm">[Tên thương hiệu]</span>
+        <p class="text-caption text-surface-tint">Nền tảng thu gom đồ cũ miễn phí tận nơi vì cộng đồng và môi trường xanh tại TP.HCM.</p>
+      </div>
+      <div class="md:col-span-4 flex flex-col gap-space-2">
+        <span class="font-label text-label-md">Liên hệ</span>
+        <p class="text-caption text-surface-tint">Hotline: [Số điện thoại]</p>
+        <p class="text-caption text-surface-tint">Điểm tiếp nhận: [Địa chỉ tại TP.HCM]</p>
+      </div>
+      <div class="md:col-span-3 flex flex-col gap-space-2">
+        <span class="font-label text-label-md">Khách hàng</span>
+        <a href="../mien-phi-dat-lich-web/MienPhiDatLichWeb.html" class="text-caption text-surface-tint hover:text-accent">Đặt lịch miễn phí</a>
+        <a href="../mien-phi-don-va-diem-web/MienPhiDonVaDiemWeb.html" class="text-caption text-surface-tint hover:text-accent">Đơn của tôi &amp; Điểm xanh</a>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body></html>

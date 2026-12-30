@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nhân viên — Màn hình Thu gom — [Tên thương hiệu]</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F5FA8',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#004787',
+        'primary-dark': '#0F3D6E',
+        'on-primary-dark': '#FFFFFF',
+        'background': '#F5EFE3',
+        'on-background': '#1F2933',
+        'surface': '#FFFFFF',
+        'on-surface': '#1F2933',
+        'surface-tint': '#EBF1FF',
+        'on-surface-tint': '#0F3D6E',
+        'accent': '#D9C3A0',
+        'on-accent': '#0F3D6E',
+        'text-main': '#1F2933',
+        'text-muted': '#52606D',
+        'border-input': '#7A7264',
+        'border-subtle': '#E8E2D6',
+        'error': '#B42318',
+        'on-error': '#FFFFFF',
+        'error-bg': '#FFEDEA',
+        'on-error-bg': '#B42318',
+        'success': '#1E6B45',
+        'on-success': '#FFFFFF',
+        'success-bg': '#E6F4EC',
+        'on-success-bg': '#1E6B45',
+        'disabled-bg': '#E8E2D6',
+        'on-disabled': '#52606D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'input': '8px',
+        'card': '15px',
+        'pill': '999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-2': '8px',
+        'space-3': '12px',
+        'space-4': '16px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-12': '48px',
+        'space-16': '64px',
+      },
+      fontFamily: {
+        'headline': ['"Montserrat"', 'sans-serif'],
+        'body': ['"Montserrat"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+        'caption': ['"Montserrat"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '35px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md-mobile': ['22px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm-mobile': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'caption': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '300ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-text-main font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Header riêng cho Nhân viên (khách không nhìn thấy) -->
+  <header class="bg-primary-dark text-on-primary-dark border-b border-primary">
+    <div class="max-w-[1200px] mx-auto px-space-6 min-h-[72px] flex items-center justify-between gap-space-4">
+      <div class="flex items-center gap-space-3">
+        <span class="w-10 h-10 rounded-pill bg-accent text-on-accent flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">badge</span>
+        </span>
+        <div>
+          <span class="font-headline text-headline-sm text-on-primary-dark block">Cổng Nhân viên — Thu gom</span>
+          <span class="text-caption text-surface-tint">Khu vực nội bộ • Yêu cầu đăng nhập</span>
+        </div>
+      </div>
+
+      <span class="px-space-4 py-space-2 rounded-pill bg-primary text-on-primary font-label text-label-md">Nhân viên: [Tên nhân viên]</span>
+    </div>
+  </header>
+
+  <main class="max-w-[1200px] mx-auto px-space-6 py-space-12 flex flex-col gap-space-12">
+
+    <!-- Phần 1: Cổng đăng nhập nhân viên -->
+    <section class="bg-surface rounded-card border border-border-subtle p-space-8 shadow-[0_4px_16px_rgba(15,61,110,0.06)] max-w-lg">
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-dark mb-space-2">Đăng nhập nhân viên thu gom</h1>
+      <p class="text-caption text-text-muted mb-space-6">Màn hình riêng biệt dành cho nhân viên, khách hàng không thể truy cập.</p>
+
+      <form class="flex flex-col gap-space-4">
+        <label class="flex flex-col gap-space-2">
+          <span class="font-label text-label-md text-primary-dark">Mã nhân viên / Email *</span>
+          <input type="text" placeholder="[Nhập mã nhân viên]" class="w-full min-h-[44px] px-space-4 py-space-2 rounded-input bg-surface border border-border-input text-text-main">
+        </label>
+        <label class="flex flex-col gap-space-2">
+          <span class="font-label text-label-md text-primary-dark">Mật khẩu *</span>
+          <input type="password" placeholder="••••••••" class="w-full min-h-[44px] px-space-4 py-space-2 rounded-input bg-surface border border-border-input text-text-main">
+        </label>
+        <button type="button" class="min-h-[48px] px-space-6 py-space-3 rounded-pill bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg self-start cursor-pointer">
+          Đăng nhập vào Thu gom
+        </button>
+      </form>
+    </section>
+
+    <!-- Phần 2: Bảng danh sách đơn thu gom (Web dạng bảng) -->
+    <section class="flex flex-col gap-space-4">
+      <div class="flex flex-wrap items-center justify-between gap-space-4">
+        <div>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-dark">Danh sách đơn cần thu gom hôm nay</h2>
+          <p class="text-body-md text-text-muted">Nhập số kg cân thực tế tại chỗ và nhấn &#34;Hoàn tất&#34; để cộng Điểm xanh (1 kg = 10 điểm).</p>
+        </div>
+        <span class="px-space-4 py-space-2 rounded-pill bg-accent text-on-accent font-label text-label-md">1 kg = 10 điểm</span>
+      </div>
+
+      <div class="overflow-x-auto rounded-card border border-border-subtle bg-surface shadow-[0_4px_16px_rgba(15,61,110,0.06)]">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-primary-dark text-on-primary-dark">
+              <th class="py-space-4 px-space-4 font-label text-label-md">Mã đơn</th>
+              <th class="py-space-4 px-space-4 font-label text-label-md">Khách hàng &amp; Địa chỉ</th>
+              <th class="py-space-4 px-space-4 font-label text-label-md">Loại đồ &amp; Mục đích</th>
+              <th class="py-space-4 px-space-4 font-label text-label-md">Trạng thái</th>
+              <th class="py-space-4 px-space-4 font-label text-label-md">Số kg thực tế</th>
+              <th class="py-space-4 px-space-4 font-label text-label-md text-right">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border-subtle">
+            <tr class="hover:bg-surface-tint">
+              <td class="py-space-4 px-space-4 font-label text-label-md text-primary-dark tabular-nums">[#01]</td>
+              <td class="py-space-4 px-space-4">
+                <p class="font-label text-label-md text-primary-dark">[Tên khách 1] • [SĐT]</p>
+                <p class="text-caption text-text-muted">[Địa chỉ tại TP.HCM]</p>
+              </td>
+              <td class="py-space-4 px-space-4 text-body-md text-text-muted">Áo, Quần • Quyên góp</td>
+              <td class="py-space-4 px-space-4">
+                <span class="px-space-3 py-space-1 rounded-pill bg-surface-tint text-on-surface-tint font-label text-label-md whitespace-nowrap">Đang đến lấy</span>
+              </td>
+              <td class="py-space-4 px-space-4">
+                <label class="sr-only" for="kg-01">Số kg thực tế đơn 01</label>
+                <input id="kg-01" type="number" min="1" value="12" class="w-24 min-h-[44px] px-space-3 py-space-2 rounded-input border border-border-input text-text-main tabular-nums">
+              </td>
+              <td class="py-space-4 px-space-4 text-right">
+                <button type="button" class="complete-btn min-h-[44px] px-space-4 py-space-2 rounded-pill bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer whitespace-nowrap">
+                  Hoàn tất
+                </button>
+              </td>
+            </tr>
+
+            <tr class="hover:bg-surface-tint">
+              <td class="py-space-4 px-space-4 font-label text-label-md text-primary-dark tabular-nums">[#02]</td>
+              <td class="py-space-4 px-space-4">
+                <p class="font-label text-label-md text-primary-dark">[Tên khách 2] • [SĐT]</p>
+                <p class="text-caption text-text-muted">[Địa chỉ tại TP.HCM]</p>
+              </td>
+              <td class="py-space-4 px-space-4 text-body-md text-text-muted">Đồ gia dụng, Giày/Túi • Tái chế</td>
+              <td class="py-space-4 px-space-4">
+                <span class="px-space-3 py-space-1 rounded-pill bg-accent text-on-accent font-label text-label-md whitespace-nowrap">Chờ xác nhận</span>
+              </td>
+              <td class="py-space-4 px-space-4">
+                <label class="sr-only" for="kg-02">Số kg thực tế đơn 02</label>
+                <input id="kg-02" type="number" min="1" value="9" class="w-24 min-h-[44px] px-space-3 py-space-2 rounded-input border border-border-input text-text-main tabular-nums">
+              </td>
+              <td class="py-space-4 px-space-4 text-right">
+                <button type="button" class="complete-btn min-h-[44px] px-space-4 py-space-2 rounded-pill bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer whitespace-nowrap">
+                  Hoàn tất
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll('.complete-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const row = btn.closest('tr');
+        const kgInput = row.querySelector('input[type="number"]');
+        const kg = Math.max(0, parseInt(kgInput.value || '0', 10));
+        const points = kg * 10;
+        btn.textContent = 'Đã cộng +' + points + ' điểm';
+        btn.disabled = true;
+        btn.className = 'min-h-[44px] px-space-4 py-space-2 rounded-pill bg-success-bg text-on-success-bg font-label text-label-md whitespace-nowrap';
+      });
+    });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,53 @@
+{
+  "rewards": [
+    {
+      "id": "RW-01",
+      "name": "Túi vải canvas tái chế GREENWEAR",
+      "points": 100,
+      "description": "Túi vải cotton tái chế dày dặn, thân thiện môi trường, dùng đi chợ hoặc đi làm hằng ngày.",
+      "category": "Thời trang xanh",
+      "stock": 42
+    },
+    {
+      "id": "RW-02",
+      "name": "Bình nước giữ nhiệt xanh 500ml",
+      "points": 200,
+      "description": "Bình inox 304 giữ nhiệt 12 giờ, giảm thiểu chai nhựa dùng một lần.",
+      "category": "Đời sống",
+      "stock": 25
+    },
+    {
+      "id": "RW-03",
+      "name": "Bộ hộp đựng thực phẩm thủy tinh",
+      "points": 500,
+      "description": "Bộ 3 hộp thủy tinh chịu nhiệt kèm nắp kín khí, an toàn cho lò vi sóng.",
+      "category": "Gia dụng",
+      "stock": 14
+    },
+    {
+      "id": "RW-04",
+      "name": "Chậu cây sen đá để bàn",
+      "points": 80,
+      "description": "Chậu gốm tái chế kèm cây sen đá dễ chăm sóc cho góc làm việc xanh.",
+      "category": "Cây xanh",
+      "stock": 30
+    },
+    {
+      "id": "RW-05",
+      "name": "Voucher mua sắm xanh 50.000đ",
+      "points": 150,
+      "description": "Áp dụng tại hệ thống cửa hàng thời trang bền vững đối tác của GREENWEAR.",
+      "category": "Ưu đãi",
+      "stock": 60
+    }
+  ],
+  "initialHistory": [
+    {
+      "id": "HIS-001",
+      "type": "earn",
+      "title": "Hoàn tất thu gom đơn GW-2026-003 (12 kg)",
+      "points": 120,
+      "date": "2026-12-28 10:25"
+    }
+  ]
+}

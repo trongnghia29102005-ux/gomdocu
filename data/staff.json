@@ -1,0 +1,16 @@
+[
+  {
+    "code": "NV001",
+    "email": "thu-gom-01@greenwear.vn",
+    "password": "greenwear123",
+    "name": "Nguyễn Văn Hùng",
+    "zone": "Quận 1, 3, Phú Nhuận, Bình Thạnh"
+  },
+  {
+    "code": "NV002",
+    "email": "thu-gom-02@greenwear.vn",
+    "password": "greenwear123",
+    "name": "Lê Thị Mai",
+    "zone": "TP. Thủ Đức, Quận 7, Gò Vấp"
+  }
+]

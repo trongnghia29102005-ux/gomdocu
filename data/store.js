@@ -1,0 +1,473 @@
+/**
+ * GREENWEAR Shared Data Store
+ * Loads seed JSON from ../data/*.json (with built-in fallback for file:// usage)
+ * and persists interactive state in localStorage so all tabs & frames stay in sync.
+ */
+(function (global) {
+  'use strict';
+
+  const STORAGE_KEY = 'greenwear_app_state_v1';
+
+  const FALLBACK_CONFIG = {
+    brandName: 'GREENWEAR',
+    tagline: 'Thu gom đồ cũ miễn phí tận nơi tại TP.HCM',
+    heroBadge: 'Thu gom tận nơi • Miễn phí 100% tại TP.HCM',
+    heroTitle: 'Gửi gắm đồ cũ miễn phí — Chia sẻ và tái chế cùng GREENWEAR',
+    heroDescription:
+      'Đặt lịch thu gom quần áo, đồ gia dụng và nội thất cũ tận nhà hoàn toàn miễn phí trong dưới 2 phút. Mỗi ký đồ đóng góp được quy đổi 10 Điểm xanh để đổi quà thiết thực.',
+    hotline: '1900 6868',
+    phoneDisplay: '028 3899 6868',
+    email: 'hotro@greenwear.vn',
+    address: '128 Nguyễn Thị Minh Khai, Phường Võ Thị Sáu, Quận 3, TP.HCM',
+    workingHours: '08:00 - 20:30 (Thứ 2 - Chủ nhật)',
+    minWeightKg: 3,
+    pointsPerKg: 10,
+    communityTotalKgBase: 14820,
+    serviceAreas: [
+      'Quận 1, 3, 4, 5, 6, 7, 8, 10, 11, 12',
+      'Bình Thạnh, Phú Nhuận, Gò Vấp, Tân Bình, Tân Phú, Bình Tân',
+      'TP. Thủ Đức, Nhà Bè, Bình Chánh và Hóc Môn'
+    ],
+    timeSlots: [
+      { value: '08:00 - 11:30', label: 'Sáng (08:00 - 11:30)' },
+      { value: '13:30 - 17:00', label: 'Chiều (13:30 - 17:00)' },
+      { value: '18:00 - 20:30', label: 'Tối (18:00 - 20:30)' }
+    ]
+  };
+
+  const FALLBACK_ITEMS = {
+    acceptedItems: [
+      'Áo',
+      'Quần',
+      'Váy/Đầm',
+      'Áo khoác',
+      'Đồ trẻ em',
+      'Giày/Túi',
+      'Đồ gia dụng',
+      'Sofa',
+      'Nệm',
+      'Giường, tủ',
+      'Bàn ghế'
+    ],
+    acceptedCondition: 'Đồ sạch sẽ, khô ráo, đã phân loại và đóng gọn trong túi hoặc thùng.',
+    rejectedItems: [
+      'Rác thải sinh hoạt, thực phẩm thừa, hóa chất độc hại hoặc vật sắc nhọn nguy hiểm.',
+      'Đồ ẩm mốc nặng, hư hỏng hoàn toàn không thể tái chế hoặc vệ sinh lại.',
+      'Đồ lót đã qua sử dụng, vật liệu xây dựng, xà bần hoặc thiết bị điện tử cháy nổ.'
+    ],
+    destinations: [
+      {
+        id: 'donate',
+        title: 'Quyên góp cộng đồng',
+        description:
+          'Quần áo, đồ trẻ em, đồ gia dụng còn dùng tốt được giặt sạch, phân loại kỹ và gửi đến các mái ấm, trung tâm bảo trợ xã hội và điểm thiện nguyện tại TP.HCM & các tỉnh lân cận.'
+      },
+      {
+        id: 'recycle',
+        title: 'Tái chế sợi & vật liệu',
+        description:
+          'Vải cũ, nệm, gỗ không còn sử dụng được chuyển về mạng lưới đối tác tái chế sợi và vật liệu xanh của GREENWEAR để giảm rác thải ra môi trường.'
+      }
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Đặt lịch miễn phí',
+        description: 'Điền địa chỉ, chọn ngày giờ và các loại đồ muốn gửi trong dưới 2 phút.'
+      },
+      {
+        step: 2,
+        title: 'Xác nhận đơn',
+        description: 'Theo dõi trạng thái đơn trực tiếp tại mục "Đơn của tôi".'
+      },
+      {
+        step: 3,
+        title: 'Đến lấy & cân tại chỗ',
+        description: 'Nhân viên GREENWEAR đến đúng hẹn, kiểm tra và cân số kg thực tế minh bạch.'
+      },
+      {
+        step: 4,
+        title: 'Tích Điểm xanh',
+        description: 'Nhận ngay 10 Điểm xanh cho mỗi kg đồ để đổi quà thân thiện môi trường.'
+      }
+    ],
+    faqs: [
+      {
+        question: 'Dịch vụ thu gom của GREENWEAR có thật sự miễn phí không?',
+        answer:
+          'Hoàn toàn miễn phí 100%, không thu phí vận chuyển hay bốc xếp khi đơn đạt khối lượng tối thiểu từ 3 kg trở lên tại khu vực TP.HCM.'
+      },
+      {
+        question: 'Điểm xanh được tính và đổi quà như thế nào?',
+        answer:
+          'Mỗi 1 kg đồ thu gom thành công tương ứng 10 Điểm xanh. Sau khi nhân viên cân thực tế và xác nhận hoàn tất, điểm sẽ được cộng tự động để bạn đổi quà trực tiếp tại mục "Điểm xanh".'
+      },
+      {
+        question: 'Tôi có thể hủy hoặc đổi lịch hẹn sau khi đặt không?',
+        answer:
+          'Bạn có thể hủy đơn bất cứ lúc nào khi đơn đang ở trạng thái "Chờ xác nhận" trong mục "Đơn của tôi", sau đó đặt lại lịch mới phù hợp hơn.'
+      },
+      {
+        question: 'GREENWEAR có thu gom đồ nội thất lớn như sofa, nệm, tủ không?',
+        answer:
+          'Có. Bạn chỉ cần chọn loại đồ tương ứng và đính kèm ảnh hoặc ghi chú kích thước khi đặt lịch để đội ngũ GREENWEAR điều phối xe phù hợp.'
+      }
+    ]
+  };
+
+  const FALLBACK_ORDERS = [
+    {
+      id: 'GW-2026-001',
+      fullname: 'Nguyễn Minh Anh',
+      phone: '0908123456',
+      address: '45 Lê Lợi, Phường Bến Nghé, Quận 1, TP.HCM',
+      date: '2026-12-31',
+      timeslot: '08:00 - 11:30',
+      items: ['Áo', 'Quần', 'Đồ trẻ em'],
+      purpose: 'Quyên góp',
+      estimatedKg: 8,
+      actualKg: null,
+      pointsEarned: 0,
+      status: 'Chờ xác nhận',
+      note: 'Đã đóng gọn trong 2 túi vải lớn, gọi trước 15 phút.',
+      createdAt: '2026-12-30T08:15:00+07:00'
+    },
+    {
+      id: 'GW-2026-002',
+      fullname: 'Trần Quốc Bảo',
+      phone: '0912345678',
+      address: '210 Phan Xích Long, Phường 7, Quận Phú Nhuận, TP.HCM',
+      date: '2026-12-30',
+      timeslot: '13:30 - 17:00',
+      items: ['Đồ gia dụng', 'Giày/Túi'],
+      purpose: 'Tái chế',
+      estimatedKg: 10,
+      actualKg: null,
+      pointsEarned: 0,
+      status: 'Đang đến lấy',
+      note: 'Gửi ở sảnh chung cư, bảo vệ đã được báo trước.',
+      createdAt: '2026-12-29T16:40:00+07:00'
+    },
+    {
+      id: 'GW-2026-003',
+      fullname: 'Lê Thu Thảo',
+      phone: '0987654321',
+      address: '88 Nguyễn Văn Trỗi, Phường 8, Quận Phú Nhuận, TP.HCM',
+      date: '2026-12-28',
+      timeslot: '08:00 - 11:30',
+      items: ['Áo khoác', 'Váy/Đầm', 'Quần'],
+      purpose: 'Quyên góp',
+      estimatedKg: 11,
+      actualKg: 12,
+      pointsEarned: 120,
+      status: 'Đã thu gom',
+      note: 'Quần áo đã giặt sạch và gấp gọn.',
+      completedAt: '2026-12-28 10:25',
+      createdAt: '2026-12-27T11:20:00+07:00'
+    },
+    {
+      id: 'GW-2026-004',
+      fullname: 'Phạm Hoàng Nam',
+      phone: '0933456789',
+      address: '15 Đường số 12, Phường An Phú, TP. Thủ Đức, TP.HCM',
+      date: '2026-12-26',
+      timeslot: '18:00 - 20:30',
+      items: ['Nệm', 'Bàn ghế'],
+      purpose: 'Tái chế',
+      estimatedKg: 18,
+      actualKg: null,
+      pointsEarned: 0,
+      status: 'Đã hủy',
+      note: 'Bận công tác đột xuất, sẽ đặt lại tuần sau.',
+      createdAt: '2026-12-25T19:00:00+07:00'
+    }
+  ];
+
+  const FALLBACK_REWARDS = {
+    rewards: [
+      {
+        id: 'RW-01',
+        name: 'Túi vải canvas tái chế GREENWEAR',
+        points: 100,
+        description: 'Túi vải cotton tái chế dày dặn, thân thiện môi trường, dùng đi chợ hoặc đi làm hằng ngày.',
+        category: 'Thời trang xanh',
+        stock: 42
+      },
+      {
+        id: 'RW-02',
+        name: 'Bình nước giữ nhiệt xanh 500ml',
+        points: 200,
+        description: 'Bình inox 304 giữ nhiệt 12 giờ, giảm thiểu chai nhựa dùng một lần.',
+        category: 'Đời sống',
+        stock: 25
+      },
+      {
+        id: 'RW-03',
+        name: 'Bộ hộp đựng thực phẩm thủy tinh',
+        points: 500,
+        description: 'Bộ 3 hộp thủy tinh chịu nhiệt kèm nắp kín khí, an toàn cho lò vi sóng.',
+        category: 'Gia dụng',
+        stock: 14
+      },
+      {
+        id: 'RW-04',
+        name: 'Chậu cây sen đá để bàn',
+        points: 80,
+        description: 'Chậu gốm tái chế kèm cây sen đá dễ chăm sóc cho góc làm việc xanh.',
+        category: 'Cây xanh',
+        stock: 30
+      },
+      {
+        id: 'RW-05',
+        name: 'Voucher mua sắm xanh 50.000đ',
+        points: 150,
+        description: 'Áp dụng tại hệ thống cửa hàng thời trang bền vững đối tác của GREENWEAR.',
+        category: 'Ưu đãi',
+        stock: 60
+      }
+    ],
+    initialHistory: [
+      {
+        id: 'HIS-001',
+        type: 'earn',
+        title: 'Hoàn tất thu gom đơn GW-2026-003 (12 kg)',
+        points: 120,
+        date: '2026-12-28 10:25'
+      }
+    ]
+  };
+
+  const FALLBACK_STAFF = [
+    {
+      code: 'NV001',
+      email: 'thu-gom-01@greenwear.vn',
+      password: 'greenwear123',
+      name: 'Nguyễn Văn Hùng',
+      zone: 'Quận 1, 3, Phú Nhuận, Bình Thạnh'
+    },
+    {
+      code: 'NV002',
+      email: 'thu-gom-02@greenwear.vn',
+      password: 'greenwear123',
+      name: 'Lê Thị Mai',
+      zone: 'TP. Thủ Đức, Quận 7, Gò Vấp'
+    }
+  ];
+
+  async function tryFetchJson(url, fallback) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.json();
+    } catch (_) {
+      return JSON.parse(JSON.stringify(fallback));
+    }
+  }
+
+  function formatNow() {
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+
+  const GreenwearStore = {
+    config: FALLBACK_CONFIG,
+    items: FALLBACK_ITEMS,
+    staffAccounts: FALLBACK_STAFF,
+    state: null,
+    listeners: new Set(),
+
+    async init(dataBasePath = '../data') {
+      const [config, items, seedOrders, seedRewards, staffAccounts] = await Promise.all([
+        tryFetchJson(`${dataBasePath}/site-config.json`, FALLBACK_CONFIG),
+        tryFetchJson(`${dataBasePath}/items.json`, FALLBACK_ITEMS),
+        tryFetchJson(`${dataBasePath}/orders.json`, FALLBACK_ORDERS),
+        tryFetchJson(`${dataBasePath}/rewards.json`, FALLBACK_REWARDS),
+        tryFetchJson(`${dataBasePath}/staff.json`, FALLBACK_STAFF)
+      ]);
+
+      this.config = config;
+      this.items = items;
+      this.staffAccounts = staffAccounts;
+
+      const saved = this._loadFromStorage();
+      if (saved && Array.isArray(saved.orders)) {
+        this.state = saved;
+      } else {
+        const initialPoints = seedOrders.reduce((sum, o) => sum + (o.pointsEarned || 0), 0);
+        this.state = {
+          orders: seedOrders,
+          rewards: seedRewards.rewards,
+          pointsBalance: initialPoints,
+          pointsHistory: seedRewards.initialHistory || [],
+          currentStaff: null
+        };
+        this._saveToStorage();
+      }
+      this._notify();
+      return this.state;
+    },
+
+    _loadFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (_) {
+        return null;
+      }
+    },
+
+    _saveToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
+      } catch (_) {
+        // ignore quota errors
+      }
+    },
+
+    subscribe(fn) {
+      this.listeners.add(fn);
+      return () => this.listeners.delete(fn);
+    },
+
+    _notify() {
+      this.listeners.forEach((fn) => fn(this.state));
+    },
+
+    getCommunityTotalKg() {
+      const collectedKg = this.state.orders
+        .filter((o) => o.status === 'Đã thu gom')
+        .reduce((sum, o) => sum + Number(o.actualKg || 0), 0);
+      return (this.config.communityTotalKgBase || 14820) + collectedKg;
+    },
+
+    createOrder(payload) {
+      const nextNum = this.state.orders.length + 1;
+      const id = `GW-2026-${String(nextNum).padStart(3, '0')}`;
+      const newOrder = {
+        id,
+        fullname: payload.fullname.trim(),
+        phone: payload.phone.trim(),
+        address: payload.address.trim(),
+        date: payload.date,
+        timeslot: payload.timeslot,
+        items: payload.items,
+        purpose: payload.purpose,
+        estimatedKg: Number(payload.estimatedKg),
+        actualKg: null,
+        pointsEarned: 0,
+        status: 'Chờ xác nhận',
+        note: (payload.note || '').trim(),
+        photoCount: payload.photoCount || 0,
+        createdAt: new Date().toISOString()
+      };
+      this.state.orders.unshift(newOrder);
+      this._saveToStorage();
+      this._notify();
+      return newOrder;
+    },
+
+    cancelOrder(orderId) {
+      const order = this.state.orders.find((o) => o.id === orderId);
+      if (!order || order.status !== 'Chờ xác nhận') return false;
+      order.status = 'Đã hủy';
+      this._saveToStorage();
+      this._notify();
+      return true;
+    },
+
+    startPickupOrder(orderId) {
+      const order = this.state.orders.find((o) => o.id === orderId);
+      if (!order || order.status !== 'Chờ xác nhận') return false;
+      order.status = 'Đang đến lấy';
+      this._saveToStorage();
+      this._notify();
+      return true;
+    },
+
+    completeOrder(orderId, actualKg) {
+      const order = this.state.orders.find((o) => o.id === orderId);
+      const kg = Number(actualKg);
+      if (!order || order.status === 'Đã thu gom' || order.status === 'Đã hủy' || !kg || kg <= 0) {
+        return null;
+      }
+      const points = Math.round(kg * (this.config.pointsPerKg || 10));
+      order.status = 'Đã thu gom';
+      order.actualKg = kg;
+      order.pointsEarned = points;
+      order.completedAt = formatNow();
+
+      this.state.pointsBalance += points;
+      this.state.pointsHistory.unshift({
+        id: 'HIS-' + Date.now(),
+        type: 'earn',
+        title: `Hoàn tất thu gom đơn ${order.id} (${kg} kg)`,
+        points,
+        date: order.completedAt
+      });
+
+      this._saveToStorage();
+      this._notify();
+      return { order, points };
+    },
+
+    redeemReward(rewardId) {
+      const reward = this.state.rewards.find((r) => r.id === rewardId);
+      if (!reward) return { ok: false, message: 'Không tìm thấy phần quà.' };
+      if (reward.stock <= 0) return { ok: false, message: 'Phần quà hiện đã hết hàng.' };
+      if (this.state.pointsBalance < reward.points) {
+        return {
+          ok: false,
+          message: `Bạn còn thiếu ${reward.points - this.state.pointsBalance} điểm để đổi quà này.`
+        };
+      }
+
+      this.state.pointsBalance -= reward.points;
+      reward.stock -= 1;
+      const code = 'GW-GIFT-' + Math.floor(100000 + Math.random() * 900000);
+      this.state.pointsHistory.unshift({
+        id: 'HIS-' + Date.now(),
+        type: 'redeem',
+        title: `Đổi quà: ${reward.name} (Mã: ${code})`,
+        points: -reward.points,
+        date: formatNow()
+      });
+
+      this._saveToStorage();
+      this._notify();
+      return { ok: true, reward, code };
+    },
+
+    loginStaff(identifier, password) {
+      const idNorm = (identifier || '').trim().toLowerCase();
+      const account = this.staffAccounts.find(
+        (s) =>
+          (s.code.toLowerCase() === idNorm || s.email.toLowerCase() === idNorm) &&
+          s.password === password
+      );
+      if (!account) return null;
+      this.state.currentStaff = {
+        code: account.code,
+        name: account.name,
+        zone: account.zone,
+        email: account.email
+      };
+      this._saveToStorage();
+      this._notify();
+      return this.state.currentStaff;
+    },
+
+    logoutStaff() {
+      this.state.currentStaff = null;
+      this._saveToStorage();
+      this._notify();
+    },
+
+    resetDemoData() {
+      localStorage.removeItem(STORAGE_KEY);
+      return this.init();
+    }
+  };
+
+  global.GreenwearStore = GreenwearStore;
+})(window);

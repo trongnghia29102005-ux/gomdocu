@@ -1,0 +1,331 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đặt lịch thu gom miễn phí — [Tên thương hiệu]</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F5FA8',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#004787',
+        'primary-dark': '#0F3D6E',
+        'on-primary-dark': '#FFFFFF',
+        'background': '#F5EFE3',
+        'on-background': '#1F2933',
+        'surface': '#FFFFFF',
+        'on-surface': '#1F2933',
+        'surface-tint': '#EBF1FF',
+        'on-surface-tint': '#0F3D6E',
+        'accent': '#D9C3A0',
+        'on-accent': '#0F3D6E',
+        'text-main': '#1F2933',
+        'text-muted': '#52606D',
+        'border-input': '#7A7264',
+        'border-subtle': '#E8E2D6',
+        'error': '#B42318',
+        'on-error': '#FFFFFF',
+        'error-bg': '#FFEDEA',
+        'on-error-bg': '#B42318',
+        'success': '#1E6B45',
+        'on-success': '#FFFFFF',
+        'success-bg': '#E6F4EC',
+        'on-success-bg': '#1E6B45',
+        'disabled-bg': '#E8E2D6',
+        'on-disabled': '#52606D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'input': '8px',
+        'card': '15px',
+        'pill': '999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-2': '8px',
+        'space-3': '12px',
+        'space-4': '16px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-12': '48px',
+        'space-16': '64px',
+      },
+      fontFamily: {
+        'headline': ['"Montserrat"', 'sans-serif'],
+        'body': ['"Montserrat"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+        'caption': ['"Montserrat"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '35px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md-mobile': ['22px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm-mobile': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'caption': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '300ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-text-main font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-primary-dark text-on-primary-dark border-b border-primary">
+    <div class="max-w-[1200px] mx-auto px-space-6 min-h-[72px] flex items-center justify-between gap-space-6">
+      <a href="../mien-phi-gioi-thieu-web/MienPhiGioiThieuWeb.html" class="flex items-center gap-space-3">
+        <span class="w-10 h-10 rounded-pill bg-accent text-on-accent flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">recycling</span>
+        </span>
+        <span class="font-headline text-headline-sm text-on-primary-dark">[Tên thương hiệu]</span>
+      </a>
+
+      <nav aria-label="Điều hướng khách hàng" class="hidden md:flex items-center gap-space-6">
+        <a href="../mien-phi-gioi-thieu-web/MienPhiGioiThieuWeb.html" class="font-label text-label-md text-on-primary-dark hover:text-accent px-space-2 py-space-2">Giới thiệu</a>
+        <a href="#dat-lich" class="font-label text-label-md text-accent px-space-2 py-space-2">Đặt lịch</a>
+        <a href="../mien-phi-don-va-diem-web/MienPhiDonVaDiemWeb.html" class="font-label text-label-md text-on-primary-dark hover:text-accent px-space-2 py-space-2">Đơn của tôi</a>
+        <a href="../mien-phi-don-va-diem-web/MienPhiDonVaDiemWeb.html#diem-xanh" class="font-label text-label-md text-on-primary-dark hover:text-accent px-space-2 py-space-2">Điểm xanh</a>
+      </nav>
+
+      <span class="px-space-4 py-space-2 rounded-pill bg-accent text-on-accent font-label text-label-md whitespace-nowrap">Miễn phí 100%</span>
+    </div>
+  </header>
+
+  <main id="dat-lich" class="py-space-12">
+    <div class="max-w-[1200px] mx-auto px-space-6">
+      <div class="mb-space-8 flex flex-wrap items-center justify-between gap-space-4">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary-dark mb-space-2">Đặt lịch thu gom miễn phí</h1>
+          <p class="text-body-md text-text-muted">Hoàn tất trong dưới 2 phút. Không phát sinh chi phí, không cần thanh toán.</p>
+        </div>
+        <span class="px-space-4 py-space-2 rounded-pill bg-accent text-on-accent font-label text-label-md">1 kg = 10 Điểm xanh</span>
+      </div>
+
+      <!-- Form 2 cột: Trái nhập thông tin + chọn đồ, Phải tóm tắt đơn -->
+      <form id="bookingForm" class="grid grid-cols-1 md:grid-cols-12 gap-space-8 items-start" novalidate>
+        <div class="md:col-span-8 flex flex-col gap-space-8">
+          <!-- Bước 1: Điền thông tin -->
+          <section class="bg-surface rounded-card border border-border-subtle p-space-8 shadow-[0_4px_16px_rgba(15,61,110,0.06)] flex flex-col gap-space-4">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-dark">1. Thông tin liên hệ &amp; lịch hẹn</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-space-4">
+              <label class="flex flex-col gap-space-2">
+                <span class="font-label text-label-md text-primary-dark">Họ và tên *</span>
+                <input type="text" name="fullname" required placeholder="Nhập họ tên của bạn" class="w-full min-h-[44px] px-space-4 py-space-2 rounded-input bg-surface border border-border-input text-text-main focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-dark">
+              </label>
+
+              <label class="flex flex-col gap-space-2">
+                <span class="font-label text-label-md text-primary-dark">Số điện thoại *</span>
+                <input type="tel" name="phone" inputmode="numeric" required placeholder="[Nhập số điện thoại]" class="w-full min-h-[44px] px-space-4 py-space-2 rounded-input bg-surface border border-border-input text-text-main focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-dark">
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-space-2">
+              <span class="font-label text-label-md text-primary-dark">Địa chỉ thu gom tại TP.HCM *</span>
+              <input type="text" name="address" required placeholder="[Số nhà, tên đường, phường, quận]" class="w-full min-h-[44px] px-space-4 py-space-2 rounded-input bg-surface border border-border-input text-text-main focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-dark">
+            </label>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-space-4">
+              <label class="flex flex-col gap-space-2">
+                <span class="font-label text-label-md text-primary-dark">Ngày thu gom *</span>
+                <input type="date" name="date" required class="w-full min-h-[44px] px-space-4 py-space-2 rounded-input bg-surface border border-border-input text-text-main focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-dark">
+              </label>
+
+              <label class="flex flex-col gap-space-2">
+                <span class="font-label text-label-md text-primary-dark">Khung giờ *</span>
+                <select name="timeslot" class="w-full min-h-[44px] px-space-4 py-space-2 rounded-input bg-surface border border-border-input text-text-main focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-dark">
+                  <option value="08:00 - 11:30">Sáng (08:00 - 11:30)</option>
+                  <option value="13:30 - 17:00">Chiều (13:30 - 17:00)</option>
+                  <option value="18:00 - 20:30">Tối (18:00 - 20:30)</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <!-- Bước 2: Chọn đồ và đặt lịch -->
+          <section class="bg-surface rounded-card border border-border-subtle p-space-8 shadow-[0_4px_16px_rgba(15,61,110,0.06)] flex flex-col gap-space-6">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-dark">2. Chọn đồ cần thu gom</h2>
+
+            <div class="flex flex-col gap-space-2">
+              <span class="font-label text-label-md text-primary-dark">Loại đồ (chọn nhiều) *</span>
+              <div class="flex flex-wrap gap-space-2" id="itemChips">
+                <button type="button" aria-pressed="true" class="item-chip min-h-[44px] px-space-4 py-space-2 rounded-pill bg-accent border border-accent text-on-accent font-label text-label-md cursor-pointer">Áo</button>
+                <button type="button" aria-pressed="true" class="item-chip min-h-[44px] px-space-4 py-space-2 rounded-pill bg-accent border border-accent text-on-accent font-label text-label-md cursor-pointer">Quần</button>
+                <button type="button" aria-pressed="false" class="item-chip min-h-[44px] px-space-4 py-space-2 rounded-pill bg-surface border border-border-input text-primary-dark hover:bg-surface-tint font-label text-label-md cursor-pointer">Váy/Đầm</button>
+                <button type="button" aria-pressed="false" class="item-chip min-h-[44px] px-space-4 py-space-2 rounded-pill bg-surface border border-border-input text-primary-dark hover:bg-surface-tint font-label text-label-md cursor-pointer">Áo khoác</button>
+                <button type="button" aria-pressed="false" class="item-chip min-h-[44px] px-space-4 py-space-2 rounded-pill bg-surface border border-border-input text-primary-dark hover:bg-surface-tint font-label text-label-md cursor-pointer">Đồ trẻ em</button>
+                <button type="button" aria-pressed="false" class="item-chip min-h-[44px] px-space-4 py-space-2 rounded-pill bg-surface border border-border-input text-primary-dark hover:bg-surface-tint font-label text-label-md cursor-pointer">Giày/Túi</button>
+                <button type="button" aria-pressed="false" class="item-chip min-h-[44px] px-space-4 py-space-2 rounded-pill bg-surface border border-border-input text-primary-dark hover:bg-surface-tint font-label text-label-md cursor-pointer">Đồ gia dụng</button>
+                <button type="button" aria-pressed="false" class="item-chip min-h-[44px] px-space-4 py-space-2 rounded-pill bg-surface border border-border-input text-primary-dark hover:bg-surface-tint font-label text-label-md cursor-pointer">Sofa</button>
+                <button type="button" aria-pressed="false" class="item-chip min-h-[44px] px-space-4 py-space-2 rounded-pill bg-surface border border-border-input text-primary-dark hover:bg-surface-tint font-label text-label-md cursor-pointer">Nệm</button>
+                <button type="button" aria-pressed="false" class="item-chip min-h-[44px] px-space-4 py-space-2 rounded-pill bg-surface border border-border-input text-primary-dark hover:bg-surface-tint font-label text-label-md cursor-pointer">Giường, tủ</button>
+                <button type="button" aria-pressed="false" class="item-chip min-h-[44px] px-space-4 py-space-2 rounded-pill bg-surface border border-border-input text-primary-dark hover:bg-surface-tint font-label text-label-md cursor-pointer">Bàn ghế</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-space-4">
+              <label class="flex flex-col gap-space-2">
+                <span class="font-label text-label-md text-primary-dark">Ước lượng khối lượng (kg) *</span>
+                <input type="number" name="weight" min="1" value="8" placeholder="[Tối thiểu ... kg]" class="w-full min-h-[44px] px-space-4 py-space-2 rounded-input bg-surface border border-border-input text-text-main focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-dark">
+                <span class="text-caption text-text-muted">Tối thiểu: [Từ ... kg trở lên]</span>
+              </label>
+
+              <div class="flex flex-col gap-space-2">
+                <span class="font-label text-label-md text-primary-dark">Mục đích gửi đồ *</span>
+                <div class="grid grid-cols-2 gap-space-2">
+                  <button type="button" aria-pressed="true" class="purpose-chip min-h-[44px] px-space-4 py-space-2 rounded-pill bg-accent border border-accent text-on-accent font-label text-label-md cursor-pointer">Quyên góp</button>
+                  <button type="button" aria-pressed="false" class="purpose-chip min-h-[44px] px-space-4 py-space-2 rounded-pill bg-surface border border-border-input text-primary-dark hover:bg-surface-tint font-label text-label-md cursor-pointer">Tái chế</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-space-2">
+              <span class="font-label text-label-md text-primary-dark">Ảnh đồ cần thu gom (không bắt buộc)</span>
+              <label class="flex items-center justify-center gap-space-3 min-h-[80px] p-space-4 rounded-input border-2 border-dashed border-border-input bg-background hover:bg-surface-tint cursor-pointer">
+                <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">add_photo_alternate</span>
+                <span class="text-caption text-text-muted">Chọn ảnh để nhân viên chuẩn bị túi hoặc xe phù hợp</span>
+                <input type="file" accept="image/*" multiple class="sr-only">
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-space-2">
+              <span class="font-label text-label-md text-primary-dark">Ghi chú cho nhân viên</span>
+              <textarea name="note" rows="3" placeholder="Ví dụ: Đã đóng sẵn 2 túi lớn, gọi trước khi tới 15 phút..." class="w-full px-space-4 py-space-3 rounded-input bg-surface border border-border-input text-text-main focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-dark"></textarea>
+            </label>
+          </section>
+        </div>
+
+        <!-- Cột phải: Tóm tắt đơn -->
+        <aside class="md:col-span-4 bg-surface rounded-card border border-border-subtle p-space-6 shadow-[0_8px_24px_rgba(15,61,110,0.08)] flex flex-col gap-space-4 sticky top-[96px]">
+          <div class="flex items-center justify-between gap-space-2 pb-space-3 border-b border-border-subtle">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary-dark">Tóm tắt đơn</h2>
+            <span class="px-space-3 py-space-1 rounded-pill bg-accent text-on-accent font-label text-label-md">Miễn phí</span>
+          </div>
+
+          <div class="flex flex-col gap-space-3 text-body-md">
+            <div class="flex justify-between gap-space-2">
+              <span class="text-text-muted">Loại đồ:</span>
+              <span id="summaryItems" class="font-label text-label-md text-primary-dark text-right">Áo, Quần</span>
+            </div>
+            <div class="flex justify-between gap-space-2">
+              <span class="text-text-muted">Mục đích:</span>
+              <span id="summaryPurpose" class="font-label text-label-md text-primary-dark">Quyên góp</span>
+            </div>
+            <div class="flex justify-between gap-space-2">
+              <span class="text-text-muted">Ước lượng:</span>
+              <span id="summaryWeight" class="font-label text-label-md text-primary-dark tabular-nums">8 kg</span>
+            </div>
+            <div class="flex justify-between gap-space-2 pt-space-2 border-t border-border-subtle">
+              <span class="text-text-muted">Điểm xanh dự kiến:</span>
+              <span id="summaryPoints" class="font-label text-label-lg text-success tabular-nums">+80 điểm</span>
+            </div>
+            <div class="flex justify-between gap-space-2">
+              <span class="text-text-muted">Chi phí thu gom:</span>
+              <span class="font-label text-label-lg text-primary-dark">0đ (Miễn phí)</span>
+            </div>
+          </div>
+
+          <div id="bookingFeedback" hidden class="p-space-3 rounded-input text-caption font-semibold"></div>
+
+          <button type="submit" class="w-full min-h-[48px] px-space-6 py-space-3 rounded-pill bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg cursor-pointer">
+            Đặt lịch miễn phí
+          </button>
+
+          <p class="text-caption text-text-muted text-center">Nhân viên sẽ cân thực tế tại chỗ để cộng Điểm xanh chính xác.</p>
+        </aside>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    const itemChips = document.querySelectorAll('.item-chip');
+    const purposeChips = document.querySelectorAll('.purpose-chip');
+    const weightInput = document.querySelector('input[name="weight"]');
+    const summaryItems = document.getElementById('summaryItems');
+    const summaryPurpose = document.getElementById('summaryPurpose');
+    const summaryWeight = document.getElementById('summaryWeight');
+    const summaryPoints = document.getElementById('summaryPoints');
+
+    function updateSummary() {
+      const selected = Array.from(itemChips).filter(c => c.getAttribute('aria-pressed') === 'true').map(c => c.textContent);
+      summaryItems.textContent = selected.length ? selected.join(', ') : 'Chưa chọn';
+      const w = Math.max(0, parseInt(weightInput.value || '0', 10));
+      summaryWeight.textContent = w + ' kg';
+      summaryPoints.textContent = '+' + (w * 10) + ' điểm';
+    }
+
+    itemChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const pressed = chip.getAttribute('aria-pressed') === 'true';
+        chip.setAttribute('aria-pressed', String(!pressed));
+        chip.classList.toggle('bg-accent', !pressed);
+        chip.classList.toggle('border-accent', !pressed);
+        chip.classList.toggle('text-on-accent', !pressed);
+        chip.classList.toggle('bg-surface', pressed);
+        chip.classList.toggle('border-border-input', pressed);
+        chip.classList.toggle('text-primary-dark', pressed);
+        updateSummary();
+      });
+    });
+
+    purposeChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        purposeChips.forEach(c => {
+          c.setAttribute('aria-pressed', 'false');
+          c.classList.remove('bg-accent', 'border-accent', 'text-on-accent');
+          c.classList.add('bg-surface', 'border-border-input', 'text-primary-dark');
+        });
+        chip.setAttribute('aria-pressed', 'true');
+        chip.classList.remove('bg-surface', 'border-border-input', 'text-primary-dark');
+        chip.classList.add('bg-accent', 'border-accent', 'text-on-accent');
+        summaryPurpose.textContent = chip.textContent;
+      });
+    });
+
+    weightInput.addEventListener('input', updateSummary);
+
+    document.getElementById('bookingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fb = document.getElementById('bookingFeedback');
+      fb.hidden = false;
+      fb.className = 'p-space-3 rounded-input text-caption font-semibold bg-success-bg text-on-success-bg border border-success';
+      fb.textContent = 'Đặt lịch miễn phí thành công! Mã đơn [Mã đơn] đã được lưu vào mục Đơn của tôi.';
+    });
+  </script>
+
+
+</body></html>

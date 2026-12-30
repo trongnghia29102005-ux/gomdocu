@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GREENWEAR — Mockup &amp; Frame Showcase</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../frontend/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../Design/tokens.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+</head>
+<body class="bg-background text-text-main font-body min-h-screen antialiased">
+
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-40 bg-primary-dark text-on-primary-dark border-b border-primary">
+    <div class="max-w-[1440px] mx-auto px-space-6 min-h-[72px] flex flex-wrap items-center justify-between gap-space-4 py-space-2">
+      <div class="flex items-center gap-space-3">
+        <span class="w-10 h-10 rounded-pill bg-accent text-on-accent flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">dashboard</span>
+        </span>
+        <div>
+          <span class="font-headline text-headline-sm block">GREENWEAR — Mockup &amp; Frame Board</span>
+          <span class="text-caption text-surface-tint">Đối chiếu Source Design &amp; bản chạy thực tế theo từng Tag / Frame</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-space-3">
+        <!-- Viewport Toggle -->
+        <div class="inline-flex rounded-pill bg-primary p-1">
+          <button type="button" id="vpDesktopBtn" class="px-space-4 py-space-1 rounded-pill bg-accent text-on-accent font-label text-label-md cursor-pointer">Web 1440px</button>
+          <button type="button" id="vpMobileBtn" class="px-space-4 py-space-1 rounded-pill text-on-primary font-label text-label-md cursor-pointer">Mobile 390px</button>
+        </div>
+
+        <!-- Mode Toggle -->
+        <div class="inline-flex rounded-pill bg-primary p-1">
+          <button type="button" id="modeLiveBtn" class="px-space-4 py-space-1 rounded-pill bg-surface text-primary-dark font-label text-label-md cursor-pointer">Frame Live</button>
+          <button type="button" id="modeCompareBtn" class="px-space-4 py-space-1 rounded-pill text-on-primary font-label text-label-md cursor-pointer">So sánh Source UI</button>
+        </div>
+
+        <a href="../frontend/index.html" class="inline-flex items-center gap-space-2 min-h-[40px] px-space-4 py-space-2 rounded-pill bg-accent text-on-accent font-label text-label-md hover:bg-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+          Mở trang chính
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1440px] mx-auto px-space-6 py-space-8 flex flex-col gap-space-6">
+    <!-- Tag / Frame Selector Bar -->
+    <div id="frameTabs" class="flex flex-wrap items-center gap-space-3 bg-surface rounded-card border border-border-subtle p-space-4 shadow-[0_4px_16px_rgba(15,61,110,0.06)]"></div>
+
+    <!-- Feature Checklist for Current Tag -->
+    <section class="bg-surface rounded-card border border-border-subtle p-space-6 shadow-[0_4px_16px_rgba(15,61,110,0.06)]">
+      <div class="flex flex-wrap items-center justify-between gap-space-4 mb-space-4">
+        <div>
+          <h1 id="frameTitle" class="font-headline text-headline-sm text-primary-dark">Frame 1: Giới thiệu</h1>
+          <p id="frameSubtitle" class="text-caption text-text-muted"></p>
+        </div>
+        <span id="frameTagPill" class="px-space-4 py-space-1 rounded-pill bg-success-bg text-on-success-bg font-label text-label-md">Đã hoàn thiện</span>
+      </div>
+      <ul id="frameChecklist" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-3 text-caption text-text-main"></ul>
+    </section>
+
+    <!-- Frame Viewport Canvas -->
+    <section id="canvasArea" class="grid grid-cols-1 gap-space-6 items-start">
+      <!-- Live Interactive Frame -->
+      <div class="bg-surface rounded-card border border-border-subtle p-space-4 shadow-[0_8px_24px_rgba(15,61,110,0.08)] flex flex-col items-center gap-space-3">
+        <div class="w-full flex items-center justify-between px-space-2">
+          <span class="font-label text-label-md text-primary-dark">Live GREENWEAR Frame (Tương tác trực tiếp)</span>
+          <span id="liveDimsLabel" class="text-caption text-text-muted tabular-nums">100% × 780px</span>
+        </div>
+        <div id="iframeWrapper" class="w-full overflow-hidden rounded-input border border-border-subtle bg-background transition-all duration-surface-enter">
+          <iframe id="liveFrame" src="../frontend/index.html?frame=gioi-thieu" title="GREENWEAR Live Frame" class="w-full h-[780px] border-0"></iframe>
+        </div>
+      </div>
+
+      <!-- Source Design Reference (hidden unless Compare mode) -->
+      <div id="sourceCompareCard" hidden class="bg-surface rounded-card border border-border-subtle p-space-4 shadow-[0_8px_24px_rgba(15,61,110,0.08)] flex flex-col items-center gap-space-3">
+        <div class="w-full flex items-center justify-between px-space-2">
+          <span class="font-label text-label-md text-primary-dark">Ảnh gốc từ Source design</span>
+          <span id="sourceFileLabel" class="text-caption text-text-muted">screen.png</span>
+        </div>
+        <div class="w-full max-h-[780px] overflow-auto rounded-input border border-border-subtle bg-background p-space-2 flex justify-center">
+          <img id="sourceScreenImg" src="" alt="Source design mockup reference" class="max-w-full h-auto rounded-input">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const SOURCE_BASE = '../Design/Source design/stitch_thi_t_k_ui_ux_d_ch_v_d_n_n_i_th_t_tphcm/';
+    const FRAMES = [
+      {
+        id: 'gioi-thieu',
+        label: 'Tag 1: Giới thiệu',
+        subtitle: 'Trang giới thiệu GREENWEAR, quy trình 4 bước, đồ nhận/không nhận, khu vực TP.HCM và FAQ.',
+        webImg: SOURCE_BASE + 't_n_th_ng_hi_u_trang_gi_i_thi_u_web_1440px/screen.png',
+        mobileImg: SOURCE_BASE + 't_n_th_ng_hi_u_trang_gi_i_thi_u_mobile_390px/screen.png',
+        features: [
+          'Hero nổi bật Miễn phí 100% & CTA chuyển sang Đặt lịch',
+          'Quy trình 4 bước đọc từ data/items.json',
+          'Danh sách Loại đồ nhận miễn phí & Đồ không nhận',
+          'Hành trình đồ cũ + Bộ đếm tổng kg cộng đồng realtime',
+          'Khu vực phục vụ tại TP.HCM',
+          'Câu hỏi thường gặp (FAQ Accordion đóng/mở)'
+        ]
+      },
+      {
+        id: 'dat-lich',
+        label: 'Tag 2: Đặt lịch',
+        subtitle: 'Form đặt lịch thu gom miễn phí 2 cột (Web) & tiến trình 2 bước (Mobile) kèm Tóm tắt đơn.',
+        webImg: SOURCE_BASE + 't_l_ch_mi_n_ph_web_1440px/screen.png',
+        mobileImg: SOURCE_BASE + 't_l_ch_mi_n_ph_2_b_c_mobile_390px/screen.png',
+        features: [
+          'Kiểm tra hợp lệ Họ tên, SĐT, Địa chỉ, Ngày hẹn, Khối lượng >= 3 kg',
+          'Chọn nhiều loại đồ (11 chip) cập nhật Tóm tắt đơn ngay lập tức',
+          'Chọn mục đích Quyên góp / Tái chế',
+          'Tính Điểm xanh dự kiến tự động (1 kg = 10 điểm)',
+          'Đính kèm ảnh hiển thị danh sách tệp đã chọn',
+          'Tạo đơn thực tế lưu vào Store & đồng bộ sang Đơn của tôi + Nhân viên'
+        ]
+      },
+      {
+        id: 'don-cua-toi',
+        label: 'Tag 3: Đơn của tôi',
+        subtitle: 'Quản lý lịch hẹn theo 4 trạng thái, lọc/tìm kiếm, modal Hủy đơn và xem trạng thái trống.',
+        webImg: SOURCE_BASE + 'n_c_a_t_i_i_m_xanh_web_1440px/screen.png',
+        mobileImg: SOURCE_BASE + 'n_c_a_t_i_i_m_xanh_mobile_390px/screen.png',
+        features: [
+          'Hiển thị đủ 4 trạng thái: Chờ xác nhận, Đang đến lấy, Đã thu gom, Đã hủy',
+          'Bộ lọc trạng thái theo từng Tag & ô tìm kiếm mã đơn/địa chỉ',
+          'Modal xác nhận Hủy đơn cập nhật trạng thái thực tế',
+          'Hiển thị số kg thực tế & Điểm xanh đã cộng ở đơn hoàn tất',
+          'Chuyển đổi xem trạng thái trống ("Bạn chưa có đơn nào")',
+          'Nút Đặt lại lịch mới điều hướng nhanh sang Tag Đặt lịch'
+        ]
+      },
+      {
+        id: 'diem-xanh',
+        label: 'Tag 4: Điểm xanh',
+        subtitle: 'Số dư Điểm xanh đồng bộ realtime, danh mục quà đổi điểm và lịch sử giao dịch.',
+        webImg: SOURCE_BASE + 'n_c_a_t_i_i_m_xanh_web_1440px/screen.png',
+        mobileImg: SOURCE_BASE + 'n_c_a_t_i_i_m_xanh_mobile_390px/screen.png',
+        features: [
+          'Số dư Điểm xanh tự động tăng khi nhân viên hoàn tất đơn',
+          '5 phần quà xanh với trạng thái Đủ điểm / Còn thiếu X điểm rõ ràng',
+          'Modal xác nhận đổi quà, trừ điểm & trừ tồn kho thực tế',
+          'Sinh mã nhận quà (GW-GIFT-XXXXXX) ngay khi đổi thành công',
+          'Lịch sử cộng điểm & đổi quà cập nhật tức thì'
+        ]
+      },
+      {
+        id: 'nhan-vien',
+        label: 'Tag 5: Cổng Nhân viên',
+        subtitle: 'Màn hình nội bộ tách biệt khách hàng: đăng nhập, điều phối đi lấy và cân thực tế cộng điểm.',
+        webImg: SOURCE_BASE + 'nh_n_vi_n_m_n_h_nh_thu_gom_1440px/screen.png',
+        mobileImg: SOURCE_BASE + 'nh_n_vi_n_m_n_h_nh_thu_gom_1440px/screen.png',
+        features: [
+          'Cổng đăng nhập nhân viên riêng biệt (demo: NV001 / greenwear123)',
+          'Header nội bộ tách biệt hoàn toàn với menu khách hàng',
+          'Thống kê nhanh số đơn chờ, đang lấy, hoàn tất & tổng kg',
+          'Nút "Đi lấy" chuyển đơn từ Chờ xác nhận -> Đang đến lấy',
+          'Nhập số kg cân thực tế & nhấn "Hoàn tất" để cộng Điểm xanh tự động'
+        ]
+      }
+    ];
+
+    let activeFrameId = 'gioi-thieu';
+    let viewport = 'desktop';
+    let compareMode = false;
+
+    const tabsEl = document.getElementById('frameTabs');
+    const liveFrame = document.getElementById('liveFrame');
+    const iframeWrapper = document.getElementById('iframeWrapper');
+    const sourceCompareCard = document.getElementById('sourceCompareCard');
+    const sourceScreenImg = document.getElementById('sourceScreenImg');
+    const canvasArea = document.getElementById('canvasArea');
+
+    function render() {
+      const f = FRAMES.find((x) => x.id === activeFrameId) || FRAMES[0];
+
+      tabsEl.innerHTML = FRAMES.map((item) => {
+        const active = item.id === activeFrameId;
+        return `<button type="button" data-pick-frame="${item.id}" class="min-h-[44px] px-space-4 py-space-2 rounded-pill font-label text-label-md cursor-pointer transition-colors ${
+          active ? 'bg-primary text-on-primary' : 'bg-background text-primary-dark hover:bg-surface-tint'
+        }">${item.label}</button>`;
+      }).join('');
+
+      document.getElementById('frameTitle').textContent = f.label;
+      document.getElementById('frameSubtitle').textContent = f.subtitle;
+      document.getElementById('frameChecklist').innerHTML = f.features
+        .map(
+          (feat) => `
+          <li class="flex items-start gap-space-2 p-space-3 rounded-input bg-background border border-border-subtle">
+            <span class="material-symbols-outlined text-[18px] text-success shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+            <span>${feat}</span>
+          </li>`
+        )
+        .join('');
+
+      liveFrame.src = `../frontend/index.html?frame=${f.id}`;
+      sourceScreenImg.src = viewport === 'mobile' ? f.mobileImg : f.webImg;
+      document.getElementById('sourceFileLabel').textContent =
+        viewport === 'mobile' ? 'Source Mobile 390px' : 'Source Web 1440px';
+
+      if (viewport === 'mobile') {
+        iframeWrapper.style.width = '390px';
+        document.getElementById('liveDimsLabel').textContent = '390px × 780px (Mobile)';
+      } else {
+        iframeWrapper.style.width = '100%';
+        document.getElementById('liveDimsLabel').textContent = '100% × 780px (Web)';
+      }
+
+      sourceCompareCard.hidden = !compareMode;
+      canvasArea.className = compareMode
+        ? 'grid grid-cols-1 lg:grid-cols-2 gap-space-6 items-start'
+        : 'grid grid-cols-1 gap-space-6 items-start';
+
+      // Update toggle styles
+      document.getElementById('vpDesktopBtn').className =
+        viewport === 'desktop'
+          ? 'px-space-4 py-space-1 rounded-pill bg-accent text-on-accent font-label text-label-md cursor-pointer'
+          : 'px-space-4 py-space-1 rounded-pill text-on-primary font-label text-label-md cursor-pointer';
+      document.getElementById('vpMobileBtn').className =
+        viewport === 'mobile'
+          ? 'px-space-4 py-space-1 rounded-pill bg-accent text-on-accent font-label text-label-md cursor-pointer'
+          : 'px-space-4 py-space-1 rounded-pill text-on-primary font-label text-label-md cursor-pointer';
+
+      document.getElementById('modeLiveBtn').className = !compareMode
+        ? 'px-space-4 py-space-1 rounded-pill bg-surface text-primary-dark font-label text-label-md cursor-pointer'
+        : 'px-space-4 py-space-1 rounded-pill text-on-primary font-label text-label-md cursor-pointer';
+      document.getElementById('modeCompareBtn').className = compareMode
+        ? 'px-space-4 py-space-1 rounded-pill bg-surface text-primary-dark font-label text-label-md cursor-pointer'
+        : 'px-space-4 py-space-1 rounded-pill text-on-primary font-label text-label-md cursor-pointer';
+    }
+
+    tabsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-pick-frame]');
+      if (!btn) return;
+      activeFrameId = btn.getAttribute('data-pick-frame');
+      render();
+    });
+
+    document.getElementById('vpDesktopBtn').addEventListener('click', () => {
+      viewport = 'desktop';
+      render();
+    });
+
+    document.getElementById('vpMobileBtn').addEventListener('click', () => {
+      viewport = 'mobile';
+      render();
+    });
+
+    document.getElementById('modeLiveBtn').addEventListener('click', () => {
+      compareMode = false;
+      render();
+    });
+
+    document.getElementById('modeCompareBtn').addEventListener('click', () => {
+      compareMode = true;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

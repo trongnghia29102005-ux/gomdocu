@@ -1,0 +1,252 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đặt lịch miễn phí 2 bước — Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F5FA8',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#004787',
+        'primary-dark': '#0F3D6E',
+        'on-primary-dark': '#FFFFFF',
+        'background': '#F5EFE3',
+        'on-background': '#1F2933',
+        'surface': '#FFFFFF',
+        'on-surface': '#1F2933',
+        'surface-tint': '#EBF1FF',
+        'on-surface-tint': '#0F3D6E',
+        'accent': '#D9C3A0',
+        'on-accent': '#0F3D6E',
+        'text-main': '#1F2933',
+        'text-muted': '#52606D',
+        'border-input': '#7A7264',
+        'border-subtle': '#E8E2D6',
+        'error': '#B42318',
+        'on-error': '#FFFFFF',
+        'error-bg': '#FFEDEA',
+        'on-error-bg': '#B42318',
+        'success': '#1E6B45',
+        'on-success': '#FFFFFF',
+        'success-bg': '#E6F4EC',
+        'on-success-bg': '#1E6B45',
+        'disabled-bg': '#E8E2D6',
+        'on-disabled': '#52606D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'input': '8px',
+        'card': '15px',
+        'pill': '999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-2': '8px',
+        'space-3': '12px',
+        'space-4': '16px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-12': '48px',
+        'space-16': '64px',
+      },
+      fontFamily: {
+        'headline': ['"Montserrat"', 'sans-serif'],
+        'body': ['"Montserrat"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+        'caption': ['"Montserrat"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '35px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md-mobile': ['22px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm-mobile': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'caption': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '300ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-text-main font-body min-h-[884px] antialiased pb-[88px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Header Mobile -->
+  <header class="sticky top-0 z-40 bg-primary-dark text-on-primary-dark border-b border-primary px-space-4 min-h-[64px] flex items-center justify-between">
+    <a href="../mien-phi-gioi-thieu-mobile/MienPhiGioiThieuMobile.html" aria-label="Quay lại trang giới thiệu" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-pill hover:bg-primary text-on-primary-dark">
+      <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_back</span>
+    </a>
+    <span class="font-headline text-headline-sm-mobile text-on-primary-dark">Đặt lịch miễn phí</span>
+    <span class="px-space-3 py-space-1 rounded-pill bg-accent text-on-accent font-label text-label-md">Miễn phí</span>
+  </header>
+
+  <main class="px-space-4 pt-space-6 flex flex-col gap-space-6">
+    <!-- Thanh tiến trình 2 bước -->
+    <div class="bg-surface rounded-card border border-border-subtle p-space-4 flex flex-col gap-space-3">
+      <div class="flex items-center justify-between text-caption">
+        <span id="stepLabel" class="font-label text-label-md text-primary-dark">Bước 1 / 2: Thông tin &amp; lịch hẹn</span>
+        <span class="text-text-muted">Dưới 2 phút</span>
+      </div>
+      <div class="w-full h-2 rounded-pill bg-disabled-bg overflow-hidden">
+        <div id="progressBar" class="h-full w-1/2 bg-primary rounded-pill transition-all duration-surface-enter"></div>
+      </div>
+    </div>
+
+    <!-- Bước 1: Thông tin liên hệ -->
+    <section id="step1" class="bg-surface rounded-card border border-border-subtle p-space-4 flex flex-col gap-space-4">
+      <h1 data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile text-primary-dark">Thông tin thu gom</h1>
+
+      <label class="flex flex-col gap-space-1">
+        <span class="font-label text-label-md text-primary-dark">Họ và tên *</span>
+        <input type="text" placeholder="Nhập họ tên" class="w-full min-h-[44px] px-space-3 py-space-2 rounded-input border border-border-input">
+      </label>
+
+      <label class="flex flex-col gap-space-1">
+        <span class="font-label text-label-md text-primary-dark">Số điện thoại *</span>
+        <input type="tel" inputmode="numeric" placeholder="[Nhập số điện thoại]" class="w-full min-h-[44px] px-space-3 py-space-2 rounded-input border border-border-input">
+      </label>
+
+      <label class="flex flex-col gap-space-1">
+        <span class="font-label text-label-md text-primary-dark">Địa chỉ tại TP.HCM *</span>
+        <input type="text" placeholder="[Số nhà, đường, phường, quận]" class="w-full min-h-[44px] px-space-3 py-space-2 rounded-input border border-border-input">
+      </label>
+
+      <div class="grid grid-cols-2 gap-space-3">
+        <label class="flex flex-col gap-space-1">
+          <span class="font-label text-label-md text-primary-dark">Ngày *</span>
+          <input type="date" class="w-full min-h-[44px] px-space-3 py-space-2 rounded-input border border-border-input">
+        </label>
+        <label class="flex flex-col gap-space-1">
+          <span class="font-label text-label-md text-primary-dark">Khung giờ *</span>
+          <select class="w-full min-h-[44px] px-space-3 py-space-2 rounded-input border border-border-input">
+            <option>Sáng</option>
+            <option>Chiều</option>
+            <option>Tối</option>
+          </select>
+        </label>
+      </div>
+
+      <button type="button" id="toStep2" class="w-full min-h-[48px] px-space-4 py-space-3 rounded-pill bg-primary text-on-primary font-label text-label-lg mt-space-2 cursor-pointer">
+        Tiếp tục: Chọn đồ
+      </button>
+    </section>
+
+    <!-- Bước 2: Chọn đồ & đặt lịch -->
+    <section id="step2" hidden class="bg-surface rounded-card border border-border-subtle p-space-4 flex flex-col gap-space-4">
+      <h2 data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile text-primary-dark">Chọn đồ &amp; mục đích</h2>
+
+      <div class="flex flex-col gap-space-2">
+        <span class="font-label text-label-md text-primary-dark">Loại đồ (chọn nhiều) *</span>
+        <div class="flex flex-wrap gap-space-2">
+          <button type="button" aria-pressed="true" class="min-h-[44px] px-space-3 py-space-2 rounded-pill bg-accent text-on-accent font-label text-label-md">Áo</button>
+          <button type="button" aria-pressed="false" class="min-h-[44px] px-space-3 py-space-2 rounded-pill bg-surface border border-border-input text-primary-dark font-label text-label-md">Quần</button>
+          <button type="button" aria-pressed="false" class="min-h-[44px] px-space-3 py-space-2 rounded-pill bg-surface border border-border-input text-primary-dark font-label text-label-md">Váy/Đầm</button>
+          <button type="button" aria-pressed="false" class="min-h-[44px] px-space-3 py-space-2 rounded-pill bg-surface border border-border-input text-primary-dark font-label text-label-md">Áo khoác</button>
+          <button type="button" aria-pressed="false" class="min-h-[44px] px-space-3 py-space-2 rounded-pill bg-surface border border-border-input text-primary-dark font-label text-label-md">Đồ trẻ em</button>
+          <button type="button" aria-pressed="false" class="min-h-[44px] px-space-3 py-space-2 rounded-pill bg-surface border border-border-input text-primary-dark font-label text-label-md">Giày/Túi</button>
+          <button type="button" aria-pressed="false" class="min-h-[44px] px-space-3 py-space-2 rounded-pill bg-surface border border-border-input text-primary-dark font-label text-label-md">Đồ gia dụng</button>
+          <button type="button" aria-pressed="false" class="min-h-[44px] px-space-3 py-space-2 rounded-pill bg-surface border border-border-input text-primary-dark font-label text-label-md">Sofa</button>
+          <button type="button" aria-pressed="false" class="min-h-[44px] px-space-3 py-space-2 rounded-pill bg-surface border border-border-input text-primary-dark font-label text-label-md">Nệm</button>
+          <button type="button" aria-pressed="false" class="min-h-[44px] px-space-3 py-space-2 rounded-pill bg-surface border border-border-input text-primary-dark font-label text-label-md">Giường, tủ</button>
+          <button type="button" aria-pressed="false" class="min-h-[44px] px-space-3 py-space-2 rounded-pill bg-surface border border-border-input text-primary-dark font-label text-label-md">Bàn ghế</button>
+        </div>
+      </div>
+
+      <label class="flex flex-col gap-space-1">
+        <span class="font-label text-label-md text-primary-dark">Ước lượng kg *</span>
+        <input type="number" value="8" placeholder="[Tối thiểu ... kg]" class="w-full min-h-[44px] px-space-3 py-space-2 rounded-input border border-border-input">
+      </label>
+
+      <div class="flex flex-col gap-space-2">
+        <span class="font-label text-label-md text-primary-dark">Mục đích *</span>
+        <div class="grid grid-cols-2 gap-space-2">
+          <button type="button" aria-pressed="true" class="min-h-[44px] px-space-3 py-space-2 rounded-pill bg-accent text-on-accent font-label text-label-md">Quyên góp</button>
+          <button type="button" aria-pressed="false" class="min-h-[44px] px-space-3 py-space-2 rounded-pill bg-surface border border-border-input text-primary-dark font-label text-label-md">Tái chế</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-space-3 pt-space-2">
+        <button type="button" id="backStep1" class="min-h-[48px] px-space-4 py-space-3 rounded-pill bg-surface border-2 border-primary text-primary font-label text-label-md cursor-pointer">
+          Quay lại
+        </button>
+        <button type="button" class="min-h-[48px] px-space-4 py-space-3 rounded-pill bg-primary text-on-primary font-label text-label-md cursor-pointer">
+          Đặt lịch miễn phí
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Thanh điều hướng dưới đáy 3 mục cho khách -->
+  <nav aria-label="Điều hướng chính trên di động" class="fixed bottom-0 inset-x-0 z-50 bg-surface border-t border-border-subtle px-space-2 py-space-2 shadow-[0_-4px_12px_rgba(15,61,110,0.08)]">
+    <div class="grid grid-cols-3 gap-space-1">
+      <a href="#dat-lich" class="flex flex-col items-center justify-center min-h-[48px] rounded-card bg-surface-tint text-primary font-label text-label-md">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calendar_add_on</span>
+        <span>Đặt lịch</span>
+      </a>
+      <a href="../mien-phi-don-va-diem-mobile/MienPhiDonVaDiemMobile.html" class="flex flex-col items-center justify-center min-h-[48px] rounded-card text-text-muted hover:bg-surface-tint font-label text-label-md">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">inventory_2</span>
+        <span>Đơn của tôi</span>
+      </a>
+      <a href="../mien-phi-don-va-diem-mobile/MienPhiDonVaDiemMobile.html#diem-xanh" class="flex flex-col items-center justify-center min-h-[48px] rounded-card text-text-muted hover:bg-surface-tint font-label text-label-md">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">eco</span>
+        <span>Điểm xanh</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    const step1 = document.getElementById('step1');
+    const step2 = document.getElementById('step2');
+    const progressBar = document.getElementById('progressBar');
+    const stepLabel = document.getElementById('stepLabel');
+
+    document.getElementById('toStep2').addEventListener('click', () => {
+      step1.hidden = true;
+      step2.hidden = false;
+      progressBar.style.width = '100%';
+      stepLabel.textContent = 'Bước 2 / 2: Chọn đồ & đặt lịch';
+    });
+
+    document.getElementById('backStep1').addEventListener('click', () => {
+      step2.hidden = true;
+      step1.hidden = false;
+      progressBar.style.width = '50%';
+      stepLabel.textContent = 'Bước 1 / 2: Thông tin & lịch hẹn';
+    });
+  </script>
+
+
+</body></html>

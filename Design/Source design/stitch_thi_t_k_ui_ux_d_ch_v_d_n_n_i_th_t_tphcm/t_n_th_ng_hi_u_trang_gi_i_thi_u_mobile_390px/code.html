@@ -1,0 +1,225 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[Tên thương hiệu] — Giới thiệu Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F5FA8',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#004787',
+        'primary-dark': '#0F3D6E',
+        'on-primary-dark': '#FFFFFF',
+        'background': '#F5EFE3',
+        'on-background': '#1F2933',
+        'surface': '#FFFFFF',
+        'on-surface': '#1F2933',
+        'surface-tint': '#EBF1FF',
+        'on-surface-tint': '#0F3D6E',
+        'accent': '#D9C3A0',
+        'on-accent': '#0F3D6E',
+        'text-main': '#1F2933',
+        'text-muted': '#52606D',
+        'border-input': '#7A7264',
+        'border-subtle': '#E8E2D6',
+        'error': '#B42318',
+        'on-error': '#FFFFFF',
+        'error-bg': '#FFEDEA',
+        'on-error-bg': '#B42318',
+        'success': '#1E6B45',
+        'on-success': '#FFFFFF',
+        'success-bg': '#E6F4EC',
+        'on-success-bg': '#1E6B45',
+        'disabled-bg': '#E8E2D6',
+        'on-disabled': '#52606D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'input': '8px',
+        'card': '15px',
+        'pill': '999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-2': '8px',
+        'space-3': '12px',
+        'space-4': '16px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-12': '48px',
+        'space-16': '64px',
+      },
+      fontFamily: {
+        'headline': ['"Montserrat"', 'sans-serif'],
+        'body': ['"Montserrat"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+        'caption': ['"Montserrat"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '35px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md-mobile': ['22px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm-mobile': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'caption': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '300ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-text-main font-body min-h-[884px] antialiased pb-[84px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Header Mobile -->
+  <header class="sticky top-0 z-40 bg-primary-dark text-on-primary-dark border-b border-primary px-space-4 min-h-[64px] flex items-center justify-between">
+    <a href="#gioi-thieu" class="flex items-center gap-space-2">
+      <span class="w-9 h-9 rounded-pill bg-accent text-on-accent flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">recycling</span>
+      </span>
+      <span class="font-headline text-headline-sm-mobile text-on-primary-dark">[Tên thương hiệu]</span>
+    </a>
+    <span class="px-space-3 py-space-1 rounded-pill bg-accent text-on-accent font-label text-label-md">Miễn phí</span>
+  </header>
+
+  <main id="gioi-thieu" class="flex flex-col gap-space-8">
+    <!-- Hero Mobile 1 cột -->
+    <section class="px-space-4 pt-space-6 flex flex-col gap-space-4">
+      <div class="inline-flex items-center gap-space-2 self-start px-space-3 py-space-1 rounded-pill bg-accent text-on-accent">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">volunteer_activism</span>
+        <span class="font-label text-label-md">Thu gom tận nơi • Miễn phí 100%</span>
+      </div>
+
+      <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-primary-dark text-balance">
+        Gửi gắm đồ cũ miễn phí — Chia sẻ &amp; tái chế tại TP.HCM
+      </h1>
+
+      <p class="text-body-md text-text-muted text-pretty">
+        Đặt lịch thu gom tận nhà trong dưới 2 phút, không mất phí. Nhận 10 Điểm xanh cho mỗi kg đồ để đổi quà.
+      </p>
+
+      <a href="../mien-phi-dat-lich-mobile/MienPhiDatLichMobile.html" class="w-full inline-flex items-center justify-center gap-space-2 min-h-[48px] px-space-4 py-space-3 rounded-pill bg-primary text-on-primary font-label text-label-lg">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_add_on</span>
+        <span>Đặt lịch miễn phí</span>
+      </a>
+
+      <div class="rounded-card overflow-hidden border border-border-subtle bg-surface">
+        <img src="images/image_1.png" alt="Thu gom đồ cũ miễn phí tận nơi TP.HCM" class="w-full h-52 object-cover">
+      </div>
+    </section>
+
+    <!-- Cách hoạt động -->
+    <section class="px-space-4 flex flex-col gap-space-3">
+      <h2 data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile text-primary-dark">Cách hoạt động</h2>
+      <div class="bg-surface rounded-card border border-border-subtle p-space-4 flex items-center gap-space-3">
+        <span class="w-10 h-10 rounded-pill bg-accent text-on-accent flex items-center justify-center font-headline text-headline-sm-mobile shrink-0">1</span>
+        <div>
+          <h3 class="font-headline text-headline-sm-mobile text-primary-dark">Đặt lịch miễn phí</h3>
+          <p class="text-caption text-text-muted">Chọn ngày giờ và loại đồ trong 2 phút.</p>
+        </div>
+      </div>
+      <div class="bg-surface rounded-card border border-border-subtle p-space-4 flex items-center gap-space-3">
+        <span class="w-10 h-10 rounded-pill bg-accent text-on-accent flex items-center justify-center font-headline text-headline-sm-mobile shrink-0">2</span>
+        <div>
+          <h3 class="font-headline text-headline-sm-mobile text-primary-dark">Nhân viên đến lấy &amp; cân</h3>
+          <p class="text-caption text-text-muted">Cân kg thực tế tận nơi, không thu phí.</p>
+        </div>
+      </div>
+      <div class="bg-surface rounded-card border border-border-subtle p-space-4 flex items-center gap-space-3">
+        <span class="w-10 h-10 rounded-pill bg-accent text-on-accent flex items-center justify-center font-headline text-headline-sm-mobile shrink-0">3</span>
+        <div>
+          <h3 class="font-headline text-headline-sm-mobile text-primary-dark">Nhận Điểm xanh đổi quà</h3>
+          <p class="text-caption text-text-muted">1 kg = 10 điểm cộng trực tiếp vào tài khoản.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Loại đồ nhận -->
+    <section class="bg-surface py-space-6 px-space-4 border-y border-border-subtle flex flex-col gap-space-3">
+      <h2 data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile text-primary-dark">Đồ nhận thu gom miễn phí</h2>
+      <p class="text-caption text-text-muted">Tối thiểu [Từ ... kg]. Điều kiện: [Đồ sạch, khô ráo].</p>
+      <div class="flex flex-wrap gap-space-2">
+        <span class="px-space-3 py-space-1 rounded-pill bg-surface-tint text-on-surface-tint font-label text-label-md">Áo</span>
+        <span class="px-space-3 py-space-1 rounded-pill bg-surface-tint text-on-surface-tint font-label text-label-md">Quần</span>
+        <span class="px-space-3 py-space-1 rounded-pill bg-surface-tint text-on-surface-tint font-label text-label-md">Váy/Đầm</span>
+        <span class="px-space-3 py-space-1 rounded-pill bg-surface-tint text-on-surface-tint font-label text-label-md">Áo khoác</span>
+        <span class="px-space-3 py-space-1 rounded-pill bg-surface-tint text-on-surface-tint font-label text-label-md">Đồ trẻ em</span>
+        <span class="px-space-3 py-space-1 rounded-pill bg-surface-tint text-on-surface-tint font-label text-label-md">Giày/Túi</span>
+        <span class="px-space-3 py-space-1 rounded-pill bg-surface-tint text-on-surface-tint font-label text-label-md">Đồ gia dụng</span>
+        <span class="px-space-3 py-space-1 rounded-pill bg-surface-tint text-on-surface-tint font-label text-label-md">Sofa</span>
+        <span class="px-space-3 py-space-1 rounded-pill bg-surface-tint text-on-surface-tint font-label text-label-md">Nệm</span>
+        <span class="px-space-3 py-space-1 rounded-pill bg-surface-tint text-on-surface-tint font-label text-label-md">Giường, tủ</span>
+        <span class="px-space-3 py-space-1 rounded-pill bg-surface-tint text-on-surface-tint font-label text-label-md">Bàn ghế</span>
+      </div>
+    </section>
+
+    <!-- Đồ của bạn đi đâu -->
+    <section class="px-space-4 flex flex-col gap-space-3">
+      <h2 data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile text-primary-dark">Đồ của bạn đi đâu?</h2>
+      <img src="images/image_2.png" alt="Phân loại đồ quyên góp và tái chế" class="w-full h-44 object-cover rounded-card border border-border-subtle">
+      <div class="bg-surface rounded-card border border-border-subtle p-space-4 flex flex-col gap-space-2">
+        <h3 class="font-headline text-headline-sm-mobile text-primary-dark">Quyên góp &amp; Tái chế</h3>
+        <p class="text-body-md text-text-muted">Đồ còn tốt được gửi tặng [Điểm thiện nguyện]; phần không thể sử dụng tiếp được chuyển tới [Đối tác tái chế].</p>
+      </div>
+    </section>
+
+    <!-- Footer Mobile -->
+    <footer class="bg-primary-dark text-on-primary-dark px-space-4 py-space-8 flex flex-col gap-space-2">
+      <span class="font-headline text-headline-sm-mobile">[Tên thương hiệu]</span>
+      <p class="text-caption text-surface-tint">Hotline: [Số điện thoại] • Phục vụ tại TP.HCM</p>
+    </footer>
+  </main>
+
+  <!-- Thanh điều hướng dưới đáy 3 mục cho khách (Vùng chạm >= 44x44px) -->
+  <nav aria-label="Điều hướng chính trên di động" class="fixed bottom-0 inset-x-0 z-50 bg-surface border-t border-border-subtle px-space-2 py-space-2 shadow-[0_-4px_12px_rgba(15,61,110,0.08)]">
+    <div class="grid grid-cols-3 gap-space-1">
+      <a href="../mien-phi-dat-lich-mobile/MienPhiDatLichMobile.html" class="flex flex-col items-center justify-center min-h-[48px] rounded-card text-primary hover:bg-surface-tint font-label text-label-md">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calendar_add_on</span>
+        <span>Đặt lịch</span>
+      </a>
+      <a href="../mien-phi-don-va-diem-mobile/MienPhiDonVaDiemMobile.html" class="flex flex-col items-center justify-center min-h-[48px] rounded-card text-text-muted hover:bg-surface-tint font-label text-label-md">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">inventory_2</span>
+        <span>Đơn của tôi</span>
+      </a>
+      <a href="../mien-phi-don-va-diem-mobile/MienPhiDonVaDiemMobile.html#diem-xanh" class="flex flex-col items-center justify-center min-h-[48px] rounded-card text-text-muted hover:bg-surface-tint font-label text-label-md">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">eco</span>
+        <span>Điểm xanh</span>
+      </a>
+    </div>
+  </nav>
+
+
+
+</body></html>
