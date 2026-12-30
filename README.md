@@ -44,3 +44,20 @@ python -m http.server 8080
 
 - Trang web chính: `http://localhost:8080/frontend/index.html`
 - Mockup & Frame Showcase: `http://localhost:8080/mockup/index.html`
+
+## Deploy lên Vercel
+
+Dự án đã được cấu hình sẵn [`vercel.json`](./vercel.json), [`index.html`](./index.html) và [`.vercelignore`](./.vercelignore):
+
+1. Truy cập [Vercel Dashboard](https://vercel.com/new) và chọn **Import Git Repository** → `trongnghia29102005-ux/gomdocu`.
+2. Giữ nguyên thiết lập mặc định:
+   - **Framework Preset**: `Other`
+   - **Root Directory**: `./`
+   - **Build Command**: để trống
+   - **Output Directory**: để trống (mặc định `.`)
+3. Nhấn **Deploy**.
+
+Các đường dẫn sau khi deploy:
+- `/` → Tự động chuyển tới trang chính GREENWEAR (`/frontend/index.html`)
+- `/mockup` → Bảng Mockup & Frame Showcase (`/mockup/index.html`)
+- `/staff` → Cổng Nhân viên thu gom (`/frontend/index.html#nhan-vien`)
