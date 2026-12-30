@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" fill="none">
+  <rect width="400" height="280" fill="#F5EFE3"/>
+  <circle cx="200" cy="142" r="102" fill="#FFFFFF" opacity="0.7"/>
+  <!-- Scrunchie 1 (Blue denim) -->
+  <g transform="translate(128, 128)">
+    <ellipse cx="0" cy="54" rx="44" ry="8" fill="#0F3D6E" opacity="0.1"/>
+    <circle cx="0" cy="0" r="46" fill="#1F5FA8" stroke="#0F3D6E" stroke-width="3.5"/>
+    <circle cx="0" cy="0" r="42" stroke="#EBF1FF" stroke-width="5" stroke-dasharray="10 8" opacity="0.6"/>
+    <circle cx="0" cy="0" r="18" fill="#F5EFE3" stroke="#0F3D6E" stroke-width="3.5"/>
+  </g>
+  <!-- Scrunchie 2 (Sand cotton) -->
+  <g transform="translate(268, 128)">
+    <ellipse cx="0" cy="54" rx="44" ry="8" fill="#0F3D6E" opacity="0.1"/>
+    <circle cx="0" cy="0" r="46" fill="#D9C3A0" stroke="#0F3D6E" stroke-width="3.5"/>
+    <circle cx="0" cy="0" r="42" stroke="#FFFFFF" stroke-width="5" stroke-dasharray="10 8" opacity="0.65"/>
+    <circle cx="0" cy="0" r="18" fill="#F5EFE3" stroke="#0F3D6E" stroke-width="3.5"/>
+  </g>
+  <!-- Scrunchie 3 (Eco green foreground) -->
+  <g transform="translate(198, 168)">
+    <ellipse cx="0" cy="58" rx="48" ry="9" fill="#0F3D6E" opacity="0.12"/>
+    <circle cx="0" cy="0" r="48" fill="#1E6B45" stroke="#0F3D6E" stroke-width="3.5"/>
+    <circle cx="0" cy="0" r="44" stroke="#E6F4EC" stroke-width="5" stroke-dasharray="11 8" opacity="0.55"/>
+    <circle cx="0" cy="0" r="19" fill="#F5EFE3" stroke="#0F3D6E" stroke-width="3.5"/>
+  </g>
+  <!-- Set of 3 badge -->
+  <rect x="150" y="34" width="100" height="28" rx="14" fill="#EBF1FF" stroke="#1F5FA8" stroke-width="2"/>
+  <text x="200" y="53" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="13" font-weight="700" fill="#0F3D6E">BỘ 3 CÁI</text>
+</svg>

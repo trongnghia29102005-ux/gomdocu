@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" fill="none">
+  <rect width="400" height="280" fill="#F5EFE3"/>
+  <circle cx="322" cy="64" r="68" fill="#EBF1FF" opacity="0.8"/>
+  <ellipse cx="200" cy="236" rx="108" ry="12" fill="#0F3D6E" opacity="0.1"/>
+  <!-- Back coasters stack -->
+  <rect x="108" y="64" width="114" height="114" rx="18" fill="#D9C3A0" stroke="#0F3D6E" stroke-width="3.5"/>
+  <rect x="118" y="74" width="94" height="94" rx="12" stroke="#0F3D6E" stroke-width="2" stroke-dasharray="6 5" opacity="0.5"/>
+  <rect x="178" y="78" width="114" height="114" rx="18" fill="#EBF1FF" stroke="#0F3D6E" stroke-width="3.5"/>
+  <rect x="188" y="88" width="94" height="94" rx="12" stroke="#1F5FA8" stroke-width="2" stroke-dasharray="6 5" opacity="0.6"/>
+  <!-- Front quilted coaster -->
+  <rect x="142" y="108" width="120" height="120" rx="20" fill="#1F5FA8" stroke="#0F3D6E" stroke-width="4"/>
+  <rect x="154" y="120" width="96" height="96" rx="12" stroke="#EBF1FF" stroke-width="2" stroke-dasharray="6 5"/>
+  <!-- Quilted diamond lines -->
+  <path d="M154 168L202 120L250 168L202 216L154 168Z" stroke="#EBF1FF" stroke-width="2" stroke-dasharray="5 4" opacity="0.85"/>
+  <line x1="178" y1="144" x2="226" y2="192" stroke="#EBF1FF" stroke-width="1.8" opacity="0.6"/>
+  <line x1="226" y1="144" x2="178" y2="192" stroke="#EBF1FF" stroke-width="1.8" opacity="0.6"/>
+  <!-- Cup silhouette center -->
+  <circle cx="202" cy="168" r="18" fill="#FFFFFF"/>
+  <path d="M196 173C196 165 202 161 210 161C210 169 204 173 196 173Z" fill="#1E6B45"/>
+</svg>

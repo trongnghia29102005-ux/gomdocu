@@ -582,13 +582,20 @@
 
   function buildProductCardHtml(p) {
     const outOfStock = p.stock <= 0;
+    const mediaHtml = p.image
+      ? `<div class="relative h-48 rounded-card overflow-hidden bg-background border border-border-subtle">
+           <img src="${p.image}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover">
+           <span class="absolute top-space-3 left-space-3 px-space-3 py-space-1 rounded-pill bg-surface/95 border border-border-subtle text-primary-dark font-label text-caption shadow-sm">${p.category}</span>
+         </div>`
+      : `<div class="h-44 rounded-card bg-background border border-border-subtle flex flex-col items-center justify-center gap-space-2 text-primary">
+           <span class="material-symbols-outlined text-[40px]" aria-hidden="true">${p.icon || 'shopping_bag'}</span>
+           <span class="px-space-3 py-space-1 rounded-pill bg-surface-tint text-on-surface-tint font-label text-caption">${p.category}</span>
+         </div>`;
+
     return `
       <article class="md:col-span-4 bg-surface rounded-card border border-border-subtle p-space-6 shadow-[0_4px_16px_rgba(15,61,110,0.06)] flex flex-col justify-between gap-space-4">
         <div class="flex flex-col gap-space-3">
-          <div class="h-36 rounded-card bg-background border border-border-subtle flex flex-col items-center justify-center gap-space-2 text-primary">
-            <span class="material-symbols-outlined text-[40px]" aria-hidden="true">${p.icon || 'shopping_bag'}</span>
-            <span class="px-space-3 py-space-1 rounded-pill bg-surface-tint text-on-surface-tint font-label text-caption">${p.category}</span>
-          </div>
+          ${mediaHtml}
           <div class="flex items-start justify-between gap-space-2">
             <h3 class="font-headline text-headline-sm text-primary-dark">${p.name}</h3>
             <span class="font-headline text-headline-sm text-primary tabular-nums whitespace-nowrap">${formatVnd(p.price)}</span>

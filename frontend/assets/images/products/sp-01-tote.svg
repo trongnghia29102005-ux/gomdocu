@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" fill="none">
+  <rect width="400" height="280" fill="#F5EFE3"/>
+  <circle cx="330" cy="52" r="78" fill="#EBF1FF" opacity="0.75"/>
+  <circle cx="72" cy="238" r="64" fill="#D9C3A0" opacity="0.35"/>
+  <ellipse cx="200" cy="242" rx="88" ry="12" fill="#0F3D6E" opacity="0.1"/>
+  <!-- Tote bag handles -->
+  <path d="M158 106V74C158 50 176 36 200 36C224 36 242 50 242 74V106" stroke="#0F3D6E" stroke-width="10" stroke-linecap="round"/>
+  <path d="M168 106V78C168 60 182 48 200 48C218 48 232 60 232 78V106" stroke="#1F5FA8" stroke-width="6" stroke-linecap="round" opacity="0.5"/>
+  <!-- Tote bag body -->
+  <path d="M126 102H274L284 226C284.8 235.5 277.3 243.5 267.8 243.5H132.2C122.7 243.5 115.2 235.5 116 226L126 102Z" fill="#FFFFFF" stroke="#0F3D6E" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Recycled denim bottom panel -->
+  <path d="M119.5 182H280.5L284 226C284.8 235.5 277.3 243.5 267.8 243.5H132.2C122.7 243.5 115.2 235.5 116 226L119.5 182Z" fill="#1F5FA8"/>
+  <!-- Top & denim stitching -->
+  <line x1="132" y1="114" x2="268" y2="114" stroke="#D9C3A0" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <line x1="126" y1="190" x2="274" y2="190" stroke="#EBF1FF" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <!-- Front pocket + eco leaf badge -->
+  <rect x="164" y="132" width="72" height="58" rx="8" fill="#F5EFE3" stroke="#0F3D6E" stroke-width="3"/>
+  <path d="M192 168C192 156 202 148 214 148C214 160 206 168 192 168Z" fill="#1E6B45"/>
+  <path d="M192 168L207 154" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+</svg>

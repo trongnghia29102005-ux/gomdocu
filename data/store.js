@@ -250,6 +250,7 @@
       material: 'Vải cotton & denim tái chế',
       description: 'Túi vải đơn giản, bền nhẹ, phù hợp đi học, đi làm hoặc đi chợ hằng ngày.',
       icon: 'shopping_bag',
+      image: 'assets/images/products/sp-01-tote.svg',
       stock: 28
     },
     {
@@ -260,6 +261,7 @@
       material: 'Vải sơ mi & cotton tái chế',
       description: 'Túi rút nhỏ gọn đựng đồ thể thao, mỹ phẩm hoặc vật dụng mang theo mỗi ngày.',
       icon: 'backpack',
+      image: 'assets/images/products/sp-02-drawstring.svg',
       stock: 35
     },
     {
@@ -270,6 +272,7 @@
       material: 'Vải áo sơ mi mềm tái chế',
       description: 'Dây buộc tóc êm ái, không làm gãy tóc, màu sắc tối giản dễ phối đồ.',
       icon: 'styler',
+      image: 'assets/images/products/sp-03-scrunchie.svg',
       stock: 50
     },
     {
@@ -280,6 +283,7 @@
       material: 'Vải cotton dày tái chế',
       description: 'Thấm hút nước tốt, dễ giặt sạch và tái sử dụng lâu dài trên bàn làm việc.',
       icon: 'local_cafe',
+      image: 'assets/images/products/sp-04-coasters.svg',
       stock: 40
     },
     {
@@ -290,6 +294,7 @@
       material: 'Vải quần jean tái chế',
       description: 'Thiết kế vừa bình 500ml – 750ml, quai xách chắc chắn, phong cách mộc mạc.',
       icon: 'water_bottle',
+      image: 'assets/images/products/sp-05-bottle-bag.svg',
       stock: 22
     },
     {
@@ -300,6 +305,7 @@
       material: 'Vải kaki & denim tái chế',
       description: 'Tạp dề nấu ăn hoặc pha chế tối giản, có túi trước tiện dụng, dễ vệ sinh.',
       icon: 'checkroom',
+      image: 'assets/images/products/sp-06-apron.svg',
       stock: 18
     }
   ];
@@ -360,7 +366,14 @@
 
       const saved = this._loadFromStorage();
       if (saved && Array.isArray(saved.orders)) {
-        if (!Array.isArray(saved.products)) saved.products = seedProducts;
+        if (!Array.isArray(saved.products)) {
+          saved.products = seedProducts;
+        } else {
+          saved.products = saved.products.map((p) => {
+            const match = seedProducts.find((sp) => sp.id === p.id);
+            return match && !p.image ? Object.assign({}, p, { image: match.image }) : p;
+          });
+        }
         if (!Array.isArray(saved.shopOrders)) saved.shopOrders = [];
         this.state = saved;
       } else {

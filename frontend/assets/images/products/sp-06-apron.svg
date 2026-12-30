@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" fill="none">
+  <rect width="400" height="280" fill="#F5EFE3"/>
+  <circle cx="96" cy="212" r="66" fill="#EBF1FF" opacity="0.8"/>
+  <circle cx="312" cy="70" r="60" fill="#D9C3A0" opacity="0.35"/>
+  <ellipse cx="200" cy="248" rx="86" ry="11" fill="#0F3D6E" opacity="0.1"/>
+  <!-- Neck strap -->
+  <path d="M172 68V48C172 34 184 26 200 26C216 26 228 34 228 48V68" stroke="#0F3D6E" stroke-width="6" stroke-linecap="round"/>
+  <!-- Waist ties -->
+  <path d="M140 132H106C98 132 94 140 98 148" stroke="#0F3D6E" stroke-width="6" stroke-linecap="round"/>
+  <path d="M260 132H294C302 132 306 140 302 148" stroke="#0F3D6E" stroke-width="6" stroke-linecap="round"/>
+  <!-- Apron body -->
+  <path d="M168 68H232L240 124C248 128 260 132 264 138L272 232C272.8 240.5 266.1 248 257.5 248H142.5C133.9 248 127.2 240.5 128 232L136 138C140 132 152 128 160 124L168 68Z" fill="#D9C3A0" stroke="#0F3D6E" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Recycled denim front pocket -->
+  <path d="M158 156H242V208C242 214.6 236.6 220 230 220H170C163.4 220 158 214.6 158 208V156Z" fill="#1F5FA8" stroke="#0F3D6E" stroke-width="3.5"/>
+  <line x1="200" y1="156" x2="200" y2="220" stroke="#EBF1FF" stroke-width="2" stroke-dasharray="5 4"/>
+  <!-- Stitching & eco badge -->
+  <line x1="176" y1="80" x2="224" y2="80" stroke="#0F3D6E" stroke-width="2" stroke-dasharray="5 4" opacity="0.5"/>
+  <circle cx="200" cy="112" r="14" fill="#FFFFFF" stroke="#0F3D6E" stroke-width="2.5"/>
+  <path d="M194 117C194 109 200 105 207 105C207 113 201 117 194 117Z" fill="#1E6B45"/>
+</svg>

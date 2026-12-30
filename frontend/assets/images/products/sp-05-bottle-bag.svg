@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" fill="none">
+  <rect width="400" height="280" fill="#F5EFE3"/>
+  <circle cx="200" cy="144" r="96" fill="#EBF1FF" opacity="0.75"/>
+  <ellipse cx="200" cy="244" rx="68" ry="11" fill="#0F3D6E" opacity="0.12"/>
+  <!-- Carry strap -->
+  <path d="M168 116V62C168 42 182 30 200 30C218 30 232 42 232 62V116" stroke="#D9C3A0" stroke-width="10" stroke-linecap="round"/>
+  <path d="M168 116V62C168 42 182 30 200 30C218 30 232 42 232 62V116" stroke="#0F3D6E" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 0"/>
+  <!-- Bottle cap peeking out -->
+  <rect x="182" y="74" width="36" height="16" rx="4" fill="#FFFFFF" stroke="#0F3D6E" stroke-width="3.5"/>
+  <path d="M174 90H226L232 116H168L174 90Z" fill="#E6F4EC" stroke="#0F3D6E" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Denim bottle holder sleeve -->
+  <path d="M162 114H238V224C238 234 230 242 220 242H180C170 242 162 234 162 224V114Z" fill="#1F5FA8" stroke="#0F3D6E" stroke-width="4"/>
+  <!-- Denim jean pocket detail -->
+  <path d="M176 146H224V186L200 200L176 186V146Z" fill="#0F3D6E" opacity="0.35" stroke="#D9C3A0" stroke-width="2.5" stroke-linejoin="round"/>
+  <line x1="168" y1="124" x2="232" y2="124" stroke="#D9C3A0" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <line x1="168" y1="230" x2="232" y2="230" stroke="#D9C3A0" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <!-- Rivet dots -->
+  <circle cx="182" cy="152" r="2.5" fill="#D9C3A0"/>
+  <circle cx="218" cy="152" r="2.5" fill="#D9C3A0"/>
+</svg>
